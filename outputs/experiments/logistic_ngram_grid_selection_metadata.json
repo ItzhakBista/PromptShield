@@ -1,0 +1,32 @@
+{
+  "study": "word_unigrams_vs_unigrams_plus_bigrams_independently_selected_C",
+  "selected_using": "validation_only",
+  "experiment_is_supplementary_post_test_documentation_correction": true,
+  "user_must_disclose_experiment_timing": true,
+  "data_read": [
+    "train",
+    "validation"
+  ],
+  "test_read": false,
+  "same_c_grid": [
+    0.01,
+    0.1,
+    0.5,
+    1.0,
+    5.0
+  ],
+  "tie_rule": [
+    "highest_unrounded_F1",
+    "lowest_FPR",
+    "lowest_candidate_order"
+  ],
+  "unigram_selected_C": 5.0,
+  "bigram_selected_C": 5.0,
+  "preset_probability_threshold": 0.5,
+  "frozen_default_model": "linear_svm",
+  "frozen_default_unchanged": true,
+  "original_frozen_logistic_pipeline_sha256": "7b81c88fdde2e892c397ec96a6016575ddebe967c10d62edf7153b19faefed91",
+  "experimental_bigram_pipeline_sha256": "2d5b759a5350572e23a6110d1311bef582650690e07c3bf1978acc9e452b8c6a",
+  "original_fixed_C_experiment_preserved": true,
+  "selected_bigram_artifact": "artifacts\\experiments\\logistic_bigram_grid_selected.joblib"
+}

@@ -1,0 +1,34 @@
+{
+    "model": "l1_logistic_regression",
+    "candidate_C_values": [
+        0.01,
+        0.1,
+        0.5,
+        1.0,
+        5.0
+    ],
+    "selected_C": 5.0,
+    "validation_f1": 0.9562790697674418,
+    "validation_false_positive_rate": 0.07616707616707617,
+    "nonzero_coefficients": 328,
+    "zero_tolerance": 1e-10,
+    "positive_class": 1,
+    "threshold": 0.5,
+    "score_type": "uncalibrated_model_probability",
+    "random_seed": 42,
+    "tfidf_settings": {
+        "lowercase": true,
+        "analyzer": "word",
+        "token_pattern": "(?u)\\b\\w\\w+\\b",
+        "ngram_range": [
+            1,
+            1
+        ],
+        "max_features": 10000,
+        "min_df": 2,
+        "norm": "l2",
+        "use_idf": true,
+        "smooth_idf": true
+    },
+    "pipeline_path": "artifacts\\models\\logistic_pipeline.joblib"
+}

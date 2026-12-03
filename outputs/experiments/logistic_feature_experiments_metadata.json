@@ -1,0 +1,17 @@
+{
+  "experiment": "logistic_l1_sparsity_and_ngram_comparison",
+  "split": "validation",
+  "test_accessed": false,
+  "selected_logistic_C": 5.0,
+  "comparison_threshold": 0.5,
+  "comparison_rule": "class_1_score >= 0.50",
+  "score_type": "uncalibrated_model_probability",
+  "frozen_unigram_pipeline": "artifacts\\models\\logistic_pipeline.joblib",
+  "frozen_unigram_sha256": "7b81c88fdde2e892c397ec96a6016575ddebe967c10d62edf7153b19faefed91",
+  "experimental_bigram_pipeline": "artifacts\\experiments\\logistic_bigram_pipeline.joblib",
+  "experimental_bigram_sha256": "b0f22bafe49c4bd386174657bb9a172e4ef6254652d0c9c87cbd57b4a25bd237",
+  "only_change_in_ngram_comparison": "tfidf__ngram_range: (1,1) -> (1,2)",
+  "default_model_unchanged": "linear_svm",
+  "retuned_frozen_default": false,
+  "notes": "Sparsity uses saved candidate results. Bigram model fitted on Train only; validation for comparison. No Test access."
+}

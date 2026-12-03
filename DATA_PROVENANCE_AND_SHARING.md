@@ -1,0 +1,37 @@
+# Dataset provenance and redistribution review
+
+**Status: access/redistribution terms must be confirmed before public release.**
+This document provides source attribution and an outstanding compliance checklist; it is **not** a legal opinion or a permission grant.
+
+## Primary source
+
+- NeurAlchemy, **Prompt Injection & Jailbreak Detection Dataset**, `core` configuration.
+- Pinned revision: `d7aaffe490e8704feba3c0444f5826a9ed1d3552`.
+- Dataset card: https://huggingface.co/datasets/neuralchemy/Prompt-injection-dataset
+- Revision: https://huggingface.co/datasets/neuralchemy/Prompt-injection-dataset/commit/d7aaffe490e8704feba3c0444f5826a9ed1d3552
+- Declared repository license: Apache-2.0.
+- Suggested bibliographic citation (from the dataset card): NeurAlchemy (2026), *Prompt Injection and Jailbreak Detection Dataset*, Hugging Face.
+
+## Upstream components and conditions
+
+The primary dataset card distinguishes original content from material derived from other collections. These source-specific descriptions are **not** all equivalent to the top-level Apache-2.0 label.
+
+| Source named by the primary dataset card | License/usage summary **on that card** | Action |
+| --- | --- | --- |
+| NeurAlchemy original content and hand-crafted hard negatives | Apache-2.0 | Retain attribution and any notices |
+| HackAPrompt competition | CC BY 4.0 (as described by primary card) | Confirm which original contest dataset/version was incorporated and provide required attribution |
+| HarmBench goals and benign counterparts | MIT (as described by primary card) | Preserve attribution and any applicable license text |
+| WildGuard / JudgeComparison | **Research** (no explicit universal redistribution grant specified in primary card) | Verify primary upstream terms and whether raw rows may be rehosted on GitHub |
+
+The precise upstream records and their original licenses were **not independently matched row by row** in this preparation step. A public GitHub release of `data/cleaned_dataset/` and text-bearing audit/result CSVs should wait until these checks are resolved. The academic report contains a small number of illustrative samples; confirm their appropriate citation/use as well.
+
+## Recommended submission approach
+
+1. Start with a **private** review repository and grant the assessor access if acceptable to the course. Private access does not remove the need to follow data-source terms.
+2. Before distributing source messages, confirm upstream terms—especially the WildGuard/JudgeComparison subset—and any attributions/notices. If permissions are insufficient, exclude the underlying records and provide a lawful reproducible retrieval/audit workflow, **then test that workflow on a fresh clone**. Excluding the dataset without a working setup will make the Streamlit app non-runnable.
+3. Avoid declaring all dataset records or the entire repository to be your original Apache-2.0-licensed work. A project-wide LICENSE for original code is a separate choice by the code author.
+4. Once the screencast is recorded, link or include it in README, according to the course requirements.
+
+## Evidence that is not a license clearance
+
+The pinned dataset's declared `apache-2.0` tag and the successful project tests establish source identification and technical reproducibility, **not** that every third-party source may be redistributed under the same terms.

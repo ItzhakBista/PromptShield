@@ -1,0 +1,38 @@
+{
+    "model": "linear_svm",
+    "candidate_C_values": [
+        0.01,
+        0.1,
+        1.0,
+        10.0
+    ],
+    "selected_C": 10.0,
+    "selected_candidate_order": 3,
+    "validation_f1": 0.9584487534626038,
+    "validation_false_positive_rate": 0.08353808353808354,
+    "positive_class": 1,
+    "score_type": "signed_margin",
+    "threshold": 0.0,
+    "decision_rule": "signed_margin >= 0",
+    "penalty": "l2",
+    "loss": "squared_hinge",
+    "dual": false,
+    "max_iter": 5000,
+    "random_seed": 42,
+    "sklearn_version": "1.9.1",
+    "tfidf_settings": {
+        "lowercase": true,
+        "analyzer": "word",
+        "token_pattern": "(?u)\\b\\w\\w+\\b",
+        "ngram_range": [
+            1,
+            1
+        ],
+        "max_features": 10000,
+        "min_df": 2,
+        "norm": "l2",
+        "use_idf": true,
+        "smooth_idf": true
+    },
+    "pipeline_path": "artifacts\\models\\linear_svm_pipeline.joblib"
+}

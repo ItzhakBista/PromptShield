@@ -1,0 +1,45 @@
+# Local Python environments / interpreter caches
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Credentials and local environment files
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+*.pem
+*.p12
+*.pfx
+*.key
+id_rsa
+id_ed25519
+
+# Local tooling and temporary outputs
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+*.bak
+.tmp/
+tmp/
+tmp_*/
+
+# Do not accidentally commit generated bundles, local debug exports or probe caches
+*report_inputs*.zip
+*clean_verify*/
+*probe_cache*.arrow
+**/cache-*.arrow
+PromptShield_*.zip
+
+# DO NOT ignore: scientific artifacts, the clean dataset, figures, report.pdf.
+# They are included in this private REVIEW candidate only. Review upstream
+# dataset sub-source rights before granting access or making the repo public.

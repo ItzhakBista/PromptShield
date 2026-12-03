@@ -1,0 +1,33 @@
+{
+    "model": "multinomial_naive_bayes",
+    "candidate_alphas": [
+        0.01,
+        0.1,
+        1.0
+    ],
+    "selected_alpha": 0.1,
+    "selected_candidate_order": 1,
+    "validation_f1": 0.9497716894977168,
+    "validation_false_positive_rate": 0.11056511056511056,
+    "positive_class": 1,
+    "threshold": 0.5,
+    "decision_rule": "class_1_probability >= 0.50",
+    "score_type": "uncalibrated_model_probability",
+    "random_seed": 42,
+    "random_seed_note": "Declared for reproducibility; MultinomialNB is deterministic.",
+    "tfidf_settings": {
+        "lowercase": true,
+        "analyzer": "word",
+        "token_pattern": "(?u)\\b\\w\\w+\\b",
+        "ngram_range": [
+            1,
+            1
+        ],
+        "max_features": 10000,
+        "min_df": 2,
+        "norm": "l2",
+        "use_idf": true,
+        "smooth_idf": true
+    },
+    "pipeline_path": "artifacts\\models\\naive_bayes_pipeline.joblib"
+}

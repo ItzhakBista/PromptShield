@@ -1,0 +1,115 @@
+{
+  "created_utc": "2026-11-26T15:29:56.771762+00:00",
+  "purpose": "read_only_integrity_verification",
+  "root": "C:\\Users\\itzha\\Desktop\\יצחק ביסטה\\אוניברסיטת אריאל\\מדעי המחשב\\שנה ג\\יסודות מדעי הנתונים\\FoDS_Final_Project\\PromptShield",
+  "checks": {
+    "compare_models_artifacts": {
+      "status": "PASS",
+      "details": {
+        "default_model": "linear_svm",
+        "models": [
+          "majority_baseline",
+          "multinomial_naive_bayes",
+          "l1_logistic_regression",
+          "linear_svm",
+          "random_forest"
+        ],
+        "test_rows": 942
+      }
+    },
+    "inspect_behaviour_artifacts": {
+      "status": "PASS",
+      "details": {
+        "default_model": "linear_svm"
+      }
+    },
+    "dataset_splits_and_audit": {
+      "status": "PASS",
+      "details": {
+        "train": {
+          "rows": 4369,
+          "benign": 1740,
+          "attack": 2629
+        },
+        "validation": {
+          "rows": 937,
+          "benign": 407,
+          "attack": 530
+        },
+        "test": {
+          "rows": 942,
+          "benign": 390,
+          "attack": 552
+        }
+      }
+    },
+    "frozen_models_and_train_only_tfidf": {
+      "status": "PASS",
+      "details": {
+        "default_model": "linear_svm",
+        "models": [
+          "multinomial_naive_bayes",
+          "l1_logistic_regression",
+          "linear_svm",
+          "random_forest"
+        ],
+        "temporary_vectorizer_train_only_check": true
+      }
+    },
+    "saved_test_predictions_and_metrics": {
+      "status": "PASS",
+      "details": {
+        "majority_baseline": {
+          "n": 942,
+          "f1": 0.7389558232931727,
+          "false_positive_rate": 1.0
+        },
+        "multinomial_naive_bayes": {
+          "n": 942,
+          "f1": 0.9543859649122807,
+          "false_positive_rate": 0.11282051282051282
+        },
+        "l1_logistic_regression": {
+          "n": 942,
+          "f1": 0.9622980251346499,
+          "false_positive_rate": 0.06666666666666667
+        },
+        "linear_svm": {
+          "n": 942,
+          "f1": 0.9634906500445236,
+          "false_positive_rate": 0.07692307692307693
+        },
+        "random_forest": {
+          "n": 942,
+          "f1": 0.9646643109540636,
+          "false_positive_rate": 0.08717948717948718
+        }
+      }
+    },
+    "frozen_test_replay": {
+      "status": "PASS",
+      "details": {
+        "majority_baseline": 12,
+        "multinomial_naive_bayes": 12,
+        "l1_logistic_regression": 12,
+        "linear_svm": 12,
+        "random_forest": 12
+      }
+    },
+    "protected_files_unchanged": {
+      "status": "PASS",
+      "details": {
+        "selection_manifest.json": "d63cead224f8c9c881cf0dbfd954f3fe586055de11a5999e83709952eab13106",
+        "validation_results.csv": "c9ca609935b8c6f6eb53c3eca54e3c0daff1e88498c381a2ab78aad427431983",
+        "metrics.csv": "32f18f6b445fb2cd2f458b0e1bdba404439be58bb0f29a64185705393bdb388e",
+        "predictions.csv": "75be1750698f4aac7a06fedeacade32730d856d03625baaf72f844094d0b185e",
+        "data_audit.csv": "2a61f5902088eb0d55007a42ef1684cb6d6113cef67aa78ecbd4af50dcdc1f22",
+        "artifacts\\models\\naive_bayes_pipeline.joblib": "fcaf88bfcf6ef38aa447984fb6fd54156425191ea0cd51196241ce335bffe598",
+        "artifacts\\models\\logistic_pipeline.joblib": "7b81c88fdde2e892c397ec96a6016575ddebe967c10d62edf7153b19faefed91",
+        "artifacts\\models\\linear_svm_pipeline.joblib": "e65432bac9a912c50535a2a8d1995e9acb86d1d0fb72bab842059c7565a600ac",
+        "artifacts\\models\\random_forest_pipeline.joblib": "32d431f0b34c7c61bcc206ce2222cda4e94e2b0878c70c18ad5e145857c23587"
+      }
+    }
+  },
+  "status": "PASS"
+}

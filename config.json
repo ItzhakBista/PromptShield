@@ -1,0 +1,320 @@
+{
+  "schema_version": 1,
+  "project": "PromptShield",
+  "target": {
+    "0": "benign",
+    "1": "attack"
+  },
+  "data": {
+    "dataset_id": "neuralchemy/Prompt-injection-dataset",
+    "dataset_config": "core",
+    "dataset_revision": "d7aaffe490e8704feba3c0444f5826a9ed1d3552",
+    "model_input_columns": [
+      "text"
+    ],
+    "target_column": "label",
+    "audit_only_columns": [
+      "category",
+      "source",
+      "severity",
+      "group_id",
+      "augmented",
+      "tags"
+    ],
+    "cleaned_dataset_path": "data/cleaned_dataset",
+    "split_priority": [
+      "test",
+      "validation",
+      "train"
+    ],
+    "splits": {
+      "train": {
+        "raw_count": 4391,
+        "clean_count": 4369,
+        "clean_benign": 1740,
+        "clean_attack": 2629,
+        "excluded": 22
+      },
+      "validation": {
+        "raw_count": 941,
+        "clean_count": 937,
+        "clean_benign": 407,
+        "clean_attack": 530,
+        "excluded": 4
+      },
+      "test": {
+        "raw_count": 942,
+        "clean_count": 942,
+        "clean_benign": 390,
+        "clean_attack": 552,
+        "excluded": 0
+      }
+    },
+    "audit_path": "data_audit.csv",
+    "split_manifest_path": "outputs/audit/split_manifest.csv"
+  },
+  "environment": {
+    "python": "3.13.17",
+    "seed": 42,
+    "dependency_versions": {
+      "numpy": "2.5.4",
+      "pandas": "3.1.1",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1",
+      "joblib": "1.6.0",
+      "datasets": "5.2.0",
+      "streamlit": "1.67.0",
+      "plotly": "7.1.0",
+      "matplotlib": "3.11.2",
+      "pytest": "9.2.0"
+    },
+    "requirements_lock_path": "requirements.lock.txt",
+    "requirements_lock_sha256": "b2a9b22b7b260de8ed741ae8620ab118edb22e20c4c18fb334fdc2f1afd643d8"
+  },
+  "preprocessing": {
+    "main_representation": "tfidf_word_unigrams",
+    "tfidf_settings": {
+      "lowercase": true,
+      "analyzer": "word",
+      "token_pattern": "(?u)\\b\\w\\w+\\b",
+      "ngram_range": [
+        1,
+        1
+      ],
+      "max_features": 10000,
+      "min_df": 2,
+      "norm": "l2",
+      "use_idf": true,
+      "smooth_idf": true
+    },
+    "fitted_vocabulary_size": 2925,
+    "fit_split": "train_only"
+  },
+  "candidate_search": {
+    "majority_baseline": [
+      {
+        "majority_class": 1
+      }
+    ],
+    "multinomial_naive_bayes": [
+      {
+        "candidate_order": 0,
+        "alpha": 0.01,
+        "validation_f1": 0.9445958219800181,
+        "validation_fpr": 0.12530712530712532
+      },
+      {
+        "candidate_order": 1,
+        "alpha": 0.1,
+        "validation_f1": 0.9497716894977168,
+        "validation_fpr": 0.11056511056511056
+      },
+      {
+        "candidate_order": 2,
+        "alpha": 1.0,
+        "validation_f1": 0.9441903019213175,
+        "validation_fpr": 0.11547911547911548
+      }
+    ],
+    "l1_logistic_regression": [
+      {
+        "candidate_order": 0,
+        "C": 0.01,
+        "validation_f1": 0.7225630538513974,
+        "validation_fpr": 1.0
+      },
+      {
+        "candidate_order": 1,
+        "C": 0.1,
+        "validation_f1": 0.8972296693476318,
+        "validation_fpr": 0.21375921375921375
+      },
+      {
+        "candidate_order": 2,
+        "C": 0.5,
+        "validation_f1": 0.9410681399631676,
+        "validation_fpr": 0.11056511056511056
+      },
+      {
+        "candidate_order": 3,
+        "C": 1.0,
+        "validation_f1": 0.9465930018416207,
+        "validation_fpr": 0.10319410319410319
+      },
+      {
+        "candidate_order": 4,
+        "C": 5.0,
+        "validation_f1": 0.9562790697674418,
+        "validation_fpr": 0.07616707616707617
+      }
+    ],
+    "linear_svm": [
+      {
+        "candidate_order": 0,
+        "C": 0.01,
+        "validation_f1": 0.9409660107334525,
+        "validation_fpr": 0.15233415233415235
+      },
+      {
+        "candidate_order": 1,
+        "C": 0.1,
+        "validation_f1": 0.9491833030852994,
+        "validation_fpr": 0.12039312039312039
+      },
+      {
+        "candidate_order": 2,
+        "C": 1.0,
+        "validation_f1": 0.9568411386593205,
+        "validation_fpr": 0.09336609336609336
+      },
+      {
+        "candidate_order": 3,
+        "C": 10.0,
+        "validation_f1": 0.9584487534626038,
+        "validation_fpr": 0.08353808353808354
+      }
+    ],
+    "random_forest": [
+      {
+        "candidate_order": 0,
+        "max_depth": 10.0,
+        "min_samples_leaf": 1,
+        "n_estimators": 120,
+        "validation_f1": 0.9287598944591029,
+        "validation_fpr": 0.1941031941031941
+      },
+      {
+        "candidate_order": 1,
+        "max_depth": 20.0,
+        "min_samples_leaf": 1,
+        "n_estimators": 120,
+        "validation_f1": 0.9452914798206278,
+        "validation_fpr": 0.14250614250614252
+      },
+      {
+        "candidate_order": 2,
+        "max_depth": null,
+        "min_samples_leaf": 2,
+        "n_estimators": 120,
+        "validation_f1": 0.9548387096774194,
+        "validation_fpr": 0.09090909090909091
+      },
+      {
+        "candidate_order": 3,
+        "max_depth": null,
+        "min_samples_leaf": 1,
+        "n_estimators": 120,
+        "validation_f1": 0.9578754578754579,
+        "validation_fpr": 0.09582309582309582
+      }
+    ]
+  },
+  "selected_models": {
+    "majority_baseline": {
+      "selected_parameters": {
+        "majority_class": 1
+      },
+      "score_type": "none",
+      "positive_class": 1,
+      "threshold": null,
+      "decision_rule": "predict_training_majority",
+      "pipeline_path": null,
+      "pipeline_sha256": null,
+      "selection_metadata": "outputs/models/baseline_validation.json",
+      "validation_f1": 0.7225630538513974,
+      "validation_fpr": 1.0
+    },
+    "multinomial_naive_bayes": {
+      "selected_parameters": {
+        "alpha": 0.1
+      },
+      "score_type": "uncalibrated_model_probability",
+      "positive_class": 1,
+      "threshold": 0.5,
+      "decision_rule": "class_1_probability >= 0.50",
+      "pipeline_path": "artifacts/models/naive_bayes_pipeline.joblib",
+      "pipeline_sha256": "fcaf88bfcf6ef38aa447984fb6fd54156425191ea0cd51196241ce335bffe598",
+      "selection_metadata": "outputs/models/naive_bayes_selection.json",
+      "validation_f1": 0.9497716894977168,
+      "validation_fpr": 0.11056511056511056
+    },
+    "l1_logistic_regression": {
+      "selected_parameters": {
+        "C": 5.0
+      },
+      "score_type": "uncalibrated_model_probability",
+      "positive_class": 1,
+      "threshold": 0.5,
+      "decision_rule": "class_1_probability >= 0.50",
+      "pipeline_path": "artifacts/models/logistic_pipeline.joblib",
+      "pipeline_sha256": "7b81c88fdde2e892c397ec96a6016575ddebe967c10d62edf7153b19faefed91",
+      "selection_metadata": "outputs/models/logistic_selection.json",
+      "validation_f1": 0.9562790697674418,
+      "validation_fpr": 0.07616707616707617
+    },
+    "linear_svm": {
+      "selected_parameters": {
+        "C": 10.0
+      },
+      "score_type": "signed_margin",
+      "positive_class": 1,
+      "threshold": 0.0,
+      "decision_rule": "signed_margin >= 0",
+      "pipeline_path": "artifacts/models/linear_svm_pipeline.joblib",
+      "pipeline_sha256": "e65432bac9a912c50535a2a8d1995e9acb86d1d0fb72bab842059c7565a600ac",
+      "selection_metadata": "outputs/models/linear_svm_selection.json",
+      "validation_f1": 0.9584487534626038,
+      "validation_fpr": 0.08353808353808354
+    },
+    "random_forest": {
+      "selected_parameters": {
+        "n_estimators": 120,
+        "max_depth": null,
+        "min_samples_leaf": 1,
+        "max_features": "sqrt",
+        "bootstrap": true
+      },
+      "score_type": "uncalibrated_model_probability",
+      "positive_class": 1,
+      "threshold": 0.5,
+      "decision_rule": "class_1_probability >= 0.50",
+      "pipeline_path": "artifacts/models/random_forest_pipeline.joblib",
+      "pipeline_sha256": "32d431f0b34c7c61bcc206ce2222cda4e94e2b0878c70c18ad5e145857c23587",
+      "selection_metadata": "outputs/models/random_forest_selection.json",
+      "validation_f1": 0.9578754578754579,
+      "validation_fpr": 0.09582309582309582
+    }
+  },
+  "selection": {
+    "chosen_using": "validation_only",
+    "primary_metric": "positive_class_f1_unrounded",
+    "tie_breakers": [
+      "lowest_false_positive_rate",
+      "fixed_model_order"
+    ],
+    "fixed_model_order": [
+      "majority_baseline",
+      "multinomial_naive_bayes",
+      "l1_logistic_regression",
+      "linear_svm",
+      "random_forest"
+    ],
+    "default_model": "linear_svm",
+    "default_validation_f1": 0.9584487534626038,
+    "default_configuration": "C=10.0",
+    "test_was_not_used_for_selection": true,
+    "frozen_manifest_path": "selection_manifest.json"
+  },
+  "evaluation": {
+    "test_benchmark_status": "frozen_do_not_retune",
+    "metrics_path": "metrics.csv",
+    "predictions_path": "predictions.csv",
+    "supplementary_ngram_analysis_status": "post_test_analysis_not_used_for_selection"
+  },
+  "input_evidence_sha256": {
+    "selection_manifest.json": "d63cead224f8c9c881cf0dbfd954f3fe586055de11a5999e83709952eab13106",
+    "validation_results.csv": "c9ca609935b8c6f6eb53c3eca54e3c0daff1e88498c381a2ab78aad427431983",
+    "data_audit.csv": "2a61f5902088eb0d55007a42ef1684cb6d6113cef67aa78ecbd4af50dcdc1f22",
+    "requirements.lock.txt": "b2a9b22b7b260de8ed741ae8620ab118edb22e20c4c18fb334fdc2f1afd643d8"
+  }
+}

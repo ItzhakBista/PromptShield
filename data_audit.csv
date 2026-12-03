@@ -1,0 +1,4 @@
+split,before_total,before_benign,before_attack,after_total,after_benign,after_attack,excluded
+train,4391,1741,2650,4369,1740,2629,22
+validation,941,407,534,937,407,530,4
+test,942,390,552,942,390,552,0

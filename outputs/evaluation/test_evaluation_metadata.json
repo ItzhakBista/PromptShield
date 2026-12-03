@@ -1,0 +1,33 @@
+{
+  "status": "frozen_test_evaluation_no_tuning",
+  "frozen_default_model": "linear_svm",
+  "selection_manifest_sha256": "d63cead224f8c9c881cf0dbfd954f3fe586055de11a5999e83709952eab13106",
+  "test_rows": 942,
+  "test_data_content_sha256": "47fe8f2270253a2d5aaffea857dd39d568a22bfb2f048abe2ac7e3f2ea479150",
+  "positive_class": 1,
+  "baseline_average_precision": "not_available_no_scores",
+  "curve_average_precision_method": "sklearn.average_precision_score_not_trapezoidal_auc",
+  "logistic_brier_score": 0.03274244167929935,
+  "logistic_reliability_bins": 10,
+  "reliability_bin_convention": "[0,.1),...,[.9,1]",
+  "fixed_length_edges_chars": [
+    0,
+    44,
+    56,
+    95,
+    "infinity"
+  ],
+  "length_boundary_convention": "left_inclusive_right_exclusive",
+  "inference_timing": {
+    "repetitions": 10,
+    "summary": "median_full_batch_elapsed_milliseconds",
+    "includes": "text_vectorization_and_model_score",
+    "excludes": "artifact_load_plot_and_dashboard",
+    "majority_note": "hard_label_numpy_shortcut_no_text_vectorization",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",
+    "logical_cpus": 12
+  },
+  "sklearn_version": "1.9.1",
+  "app_default_unchanged_by_test": true
+}

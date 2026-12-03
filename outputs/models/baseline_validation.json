@@ -1,0 +1,17 @@
+{
+    "model": "majority_baseline",
+    "split": "validation",
+    "majority_class": 1,
+    "n": 937,
+    "tn": 0,
+    "fp": 407,
+    "fn": 0,
+    "tp": 530,
+    "accuracy": 0.5656350053361793,
+    "precision": 0.5656350053361793,
+    "recall": 1.0,
+    "f1": 0.7225630538513974,
+    "false_positive_rate": 1.0,
+    "score_type": null,
+    "decision_rule": "predict_training_majority"
+}

@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "scope": "full original training scripts and selection script executed twice",
+  "splits": {
+    "train": 4369,
+    "validation": 937,
+    "test": 942,
+    "mutated_test_rows": 942
+  },
+  "only_test_changed": true,
+  "train_validation_identical": true,
+  "vocabulary_idf_and_fitted_estimators_identical": true,
+  "candidate_tables_and_selection_identical": true,
+  "default_model": "linear_svm",
+  "learned_models_checked": [
+    "multinomial_naive_bayes",
+    "l1_logistic_regression",
+    "linear_svm",
+    "random_forest"
+  ],
+  "frozen_source_artifacts_unchanged": true
+}

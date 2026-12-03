@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "chosen_using": "validation_only",
+  "primary_metric": "positive_class_f1_unrounded",
+  "tie_breakers": [
+    "lowest_false_positive_rate",
+    "fixed_model_order"
+  ],
+  "fixed_model_order": [
+    "majority_baseline",
+    "multinomial_naive_bayes",
+    "l1_logistic_regression",
+    "linear_svm",
+    "random_forest"
+  ],
+  "default_model": "linear_svm",
+  "default_configuration": "C=10.0",
+  "default_validation_f1": 0.9584487534626038,
+  "test_was_not_used_for_selection": true,
+  "models": [
+    {
+      "model": "majority_baseline",
+      "configuration": "majority_class=1",
+      "pipeline_path": null,
+      "pipeline_sha256": null
+    },
+    {
+      "model": "multinomial_naive_bayes",
+      "configuration": "alpha=0.1",
+      "pipeline_path": "artifacts\\models\\naive_bayes_pipeline.joblib",
+      "pipeline_sha256": "fcaf88bfcf6ef38aa447984fb6fd54156425191ea0cd51196241ce335bffe598"
+    },
+    {
+      "model": "l1_logistic_regression",
+      "configuration": "C=5.0",
+      "pipeline_path": "artifacts\\models\\logistic_pipeline.joblib",
+      "pipeline_sha256": "7b81c88fdde2e892c397ec96a6016575ddebe967c10d62edf7153b19faefed91"
+    },
+    {
+      "model": "linear_svm",
+      "configuration": "C=10.0",
+      "pipeline_path": "artifacts\\models\\linear_svm_pipeline.joblib",
+      "pipeline_sha256": "e65432bac9a912c50535a2a8d1995e9acb86d1d0fb72bab842059c7565a600ac"
+    },
+    {
+      "model": "random_forest",
+      "configuration": "depth=None, leaf=1, trees=120",
+      "pipeline_path": "artifacts\\models\\random_forest_pipeline.joblib",
+      "pipeline_sha256": "32d431f0b34c7c61bcc206ce2222cda4e94e2b0878c70c18ad5e145857c23587"
+    }
+  ]
+}

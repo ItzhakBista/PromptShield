@@ -1,0 +1,50 @@
+{
+    "model": "random_forest",
+    "candidate_configs": [
+        {
+            "max_depth": 10,
+            "min_samples_leaf": 1
+        },
+        {
+            "max_depth": 20,
+            "min_samples_leaf": 1
+        },
+        {
+            "max_depth": null,
+            "min_samples_leaf": 2
+        },
+        {
+            "max_depth": null,
+            "min_samples_leaf": 1
+        }
+    ],
+    "selected_candidate_order": 3,
+    "selected_max_depth": null,
+    "selected_min_samples_leaf": 1,
+    "n_estimators": 120,
+    "max_features": "sqrt",
+    "bootstrap": true,
+    "random_seed": 42,
+    "validation_f1": 0.9578754578754579,
+    "validation_false_positive_rate": 0.09582309582309582,
+    "positive_class": 1,
+    "score_type": "uncalibrated_model_probability",
+    "threshold": 0.5,
+    "decision_rule": "class_1_probability >= 0.50",
+    "tfidf_settings": {
+        "lowercase": true,
+        "analyzer": "word",
+        "token_pattern": "(?u)\\b\\w\\w+\\b",
+        "ngram_range": [
+            1,
+            1
+        ],
+        "max_features": 10000,
+        "min_df": 2,
+        "norm": "l2",
+        "use_idf": true,
+        "smooth_idf": true
+    },
+    "sklearn_version": "1.9.1",
+    "pipeline_path": "artifacts\\models\\random_forest_pipeline.joblib"
+}

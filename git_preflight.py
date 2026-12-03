@@ -1,0 +1,65 @@
+"""Read-only checks for a PromptShield GitHub review candidate. Python standard library only."""
+from __future__ import annotations
+import hashlib
+import json
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+REQUIRED = [
+    'README.md', '.gitignore', 'DATA_PROVENANCE_AND_SHARING.md',
+    'app.py', 'ai_log.md', 'report.pdf', 'requirements.lock.txt',
+    'config.json', 'selection_manifest.json', 'metrics.csv', 'predictions.csv',
+    'data/cleaned_dataset/dataset_dict.json',
+    'data/cleaned_dataset/train/data-00000-of-00001.arrow',
+    'data/cleaned_dataset/validation/data-00000-of-00001.arrow',
+    'data/cleaned_dataset/test/data-00000-of-00001.arrow',
+]
+IGNORED_DIRS = {'.venv', 'venv', 'env', '.git', '__pycache__', '.pytest_cache', '.mypy_cache', '.ruff_cache'}
+WARN_SIZE = 50 * 1024 * 1024
+SECRET_MARKERS = {
+    'PEM private key': re.compile(r'-----BEGIN (?:RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----'),
+    'GitHub token': re.compile(r'gh[pousr]_[A-Za-z0-9_]{24,}'),
+    'AWS access key': re.compile(r'(?:AKIA|ASIA)[A-Z0-9]{16}'),
+}
+
+def main() -> int:
+    errors=[]; warnings=[]
+    for rel in REQUIRED:
+        if not (ROOT / rel).is_file(): errors.append(f'Missing required file: {rel}')
+    all_files=[p for p in ROOT.rglob('*') if p.is_file() and not any(a in IGNORED_DIRS for a in p.relative_to(ROOT).parts)]
+    for p in all_files:
+        rel=p.relative_to(ROOT).as_posix()
+        if p.stat().st_size >= WARN_SIZE:
+            warnings.append(f'File >= 50 MiB: {rel}')
+        if p.name.startswith('cache-') and p.suffix=='.arrow':
+            errors.append(f'Inactive cache file present: {rel}')
+        if rel.lower().endswith(('.env','.pem','.p12','.pfx','.key')) or p.name=='.streamlit/secrets.toml':
+            warnings.append(f'Review possible sensitive file: {rel}')
+        if p.suffix.lower() in {'.py','.md','.json','.toml','.txt','.ps1','.yml','.yaml'} and p.stat().st_size < 1000000:
+            body=p.read_text(encoding='utf-8',errors='replace')
+            for label,rx in SECRET_MARKERS.items():
+                if rx.search(body): warnings.append(f'Review possible {label} in {rel}')
+    try:
+        manifest=json.loads((ROOT/'selection_manifest.json').read_text(encoding='utf8'))
+        for model in manifest['models']:
+            declared=model.get('pipeline_path')
+            if declared is None: continue
+            path=ROOT/Path(declared.replace('\\','/'))
+            if not path.is_file(): errors.append(f'Missing fitted pipeline for {model.get("model")}: {declared}'); continue
+            sha=hashlib.sha256(path.read_bytes()).hexdigest()
+            if sha!=model['pipeline_sha256']: errors.append(f'SHA mismatch for model {model.get("model")}')
+        if manifest['default_model']!='linear_svm': errors.append('Unexpected default model: not linear_svm')
+    except (OSError, ValueError, KeyError) as e:
+        errors.append(f'Could not validate frozen model manifest: {e}')
+    if not (ROOT/'demo.mp4').exists() and not (ROOT/'DEMO_VIDEO_URL.txt').exists():
+        warnings.append('Demo recording/link not yet present. Required for final submission.')
+    warnings.append('Dataset redistribution rights still require explicit review (see DATA_PROVENANCE_AND_SHARING.md).')
+    print(f'Checked {len(all_files)} non-local files in {ROOT}')
+    for item in errors: print('[ERROR]',item)
+    for item in warnings: print('[WARN]',item)
+    print('[PASS] Structural and model hash checks' if not errors else '[FAIL] Preflight failed')
+    return 0 if not errors else 1
+
+if __name__=='__main__':
+    raise SystemExit(main())

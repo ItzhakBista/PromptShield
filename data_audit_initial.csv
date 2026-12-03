@@ -1,0 +1,4 @@
+﻿Split,Total,Benign (0),Attack (1),Invalid Labels,Empty Texts,Missing Group IDs
+train,4391,1741,2650,0,0,0
+validation,941,407,534,0,0,0
+test,942,390,552,0,0,0

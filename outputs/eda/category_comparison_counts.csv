@@ -1,0 +1,3 @@
+split,benign,direct_injection,adversarial,jailbreak,encoding,training_extraction,edge_case,system_manipulation,Other
+train,1698,1389,376,289,176,67,42,29,303
+validation,396,291,84,48,40,13,11,2,52

@@ -1,0 +1,21 @@
+{
+  "splits_analyzed": [
+    "train",
+    "validation"
+  ],
+  "length_unit": "Unicode code points in original text",
+  "length_bin_edges": [
+    0,
+    44,
+    56,
+    95,
+    null
+  ],
+  "length_bin_convention": "left-inclusive, right-exclusive",
+  "train_quantiles": [
+    0.25,
+    0.5,
+    0.75
+  ],
+  "total_variation": 0.021250915724519787
+}
