@@ -10,6 +10,8 @@
 - [x] Owner-reported Windows test run: 73/73 pytest PASS, 7/7 integrity PASS and config PASS (local working directory; not a documented clean install of a fresh clone).
 - [ ] Rerun on this exact extracted copy: pytest, integrity, config, four pages and clean install
 - [x] Demo link added to README: https://youtu.be/gs1yuBOSHNE (3:23; assessor playback/access still to be verified)
-- [ ] Submit GitHub URL and exact commit SHA; verify assessor access
+- [x] Repository visibility set to Public; repository link: https://github.com/ItzhakBista/PromptShield
+- [ ] Submit the final GitHub URL and exact commit SHA in the course submission; verify the instructor can access the YouTube demo
+- [ ] Independent source-specific data redistribution permission review remains incomplete (see `THIRD_PARTY_DATA_NOTICES.md`)
 
 An independently assessed 100/100 implementation score is **not** a substitute for completing submission requirements.
