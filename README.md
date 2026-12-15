@@ -1,5 +1,8 @@
 # PromptShield
 
+[![PromptShield verification](https://github.com/ItzhakBista/PromptShield/actions/workflows/verification.yml/badge.svg)](https://github.com/ItzhakBista/PromptShield/actions/workflows/verification.yml)
+
+
 **Foundations of Data Science — Classical Final Project**  
 **Task:** Classify prompt-injection-style messages from text and explain the behavior of five classical machine-learning approaches in a four-page Streamlit dashboard.
 
@@ -8,6 +11,8 @@
 > **Verification status (29 November 2026):** The final independent review of `PromptShield(3).zip` reported **73 pytest tests passing**, **7/7 integrity groups**, config PASS, **4/4 Streamlit AppTest pages** and a full isolated two-workspace Train/Validation/Test-independence replay PASS under Linux / Python 3.13.5. The project owner also confirmed successful local tests. The most recent separately documented Windows clean-copy test in the supplied records predates the final changes; rerun it on this exact packaged copy before making a new Windows clean-install claim.
 
 **Repository visibility (15 December 2026):** This repository is **public**. Its public status reflects the project owner's choice, not an independently verified authorization to redistribute all third-party dataset records; see [third-party data notices](THIRD_PARTY_DATA_NOTICES.md).
+
+**GitHub Actions clean-checkout verification (15 December 2026):** A fresh Ubuntu runner using Python 3.13 and the committed `requirements.lock.txt` successfully installed the project and passed `pip check`, **73/73 pytest tests**, **7/7 artifact integrity groups**, `build_config.py --check`, the Streamlit four-page smoke test, and `git_preflight.py`. See the [passing workflow run](https://github.com/ItzhakBista/PromptShield/actions/runs/49561319602). This does not independently resolve third-party dataset redistribution rights.
 
 ## 1. Purpose and boundaries
 
@@ -175,7 +180,7 @@ Main script chain: `explore_dataset.py` → `data_audit.py` / `review_near_dupli
 - [x] Corrected academic [`report.pdf`](report.pdf) included (16 pages; four course-required parts).
 - [x] [`ai_log.md`](ai_log.md), frozen models, scores and scientific outputs included.
 - [x] Latest independent review: 73 tests, 7 integrity groups, config, 4 AppTest pages, training/Test-independence replay PASS.
-- [ ] Repeat fresh installation and UI check on the **exact extracted GitHub candidate**.
+- [x] Fresh GitHub checkout verification in GitHub Actions: dependencies, 73 tests, 7 integrity groups, config and all four Streamlit pages PASS ([run evidence](https://github.com/ItzhakBista/PromptShield/actions/runs/49561319602)).
 - [ ] Resolve upstream-data terms before external sharing/publication; see [`DATA_PROVENANCE_AND_SHARING.md`](DATA_PROVENANCE_AND_SHARING.md).
 - [x] Add a demonstration recording link: [YouTube video](https://youtu.be/gs1yuBOSHNE) (assessor playback/access still to be verified).
 - [x] GitHub repository is public: https://github.com/ItzhakBista/PromptShield .
