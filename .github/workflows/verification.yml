@@ -1,0 +1,46 @@
+name: PromptShield verification
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-frozen-project:
+    name: Clean Python 3.13 install and frozen-artifact checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: requirements.lock.txt
+
+      - name: Install pinned dependencies
+        run: |
+          python -m pip install -r requirements.lock.txt
+          python -m pip check
+
+      - name: Run 73 regression tests
+        run: python -m pytest -q
+
+      - name: Verify saved datasets, models and metrics
+        run: python verify_project_integrity.py --no-report
+
+      - name: Verify frozen configuration
+        run: python build_config.py --check
+
+      - name: Check all Streamlit pages
+        run: python smoke_dashboard.py
+
+      - name: GitHub submission preflight
+        run: python git_preflight.py
