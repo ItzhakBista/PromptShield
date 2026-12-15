@@ -6,13 +6,11 @@
 **Foundations of Data Science — Classical Final Project**  
 **Task:** Classify prompt-injection-style messages from text and explain the behavior of five classical machine-learning approaches in a four-page Streamlit dashboard.
 
-**Video demonstration:** [Watch the PromptShield demo on YouTube (3:23)](https://youtu.be/gs1yuBOSHNE). The recording demonstrates Test-message analysis with a separate label reveal, frozen-model comparison, an error example, and CSV export. Confirm that the video's YouTube visibility allows the course assessor to watch it without signing in.
+**Final demonstration:** [PromptShield_demo_final.mp4](demo/PromptShield_demo_final.mp4). The complete recording includes Test analysis, a separate label reveal, model comparison, error investigation and an actual CSV download followed by a preview of the downloaded bytes. The [earlier YouTube upload](https://youtu.be/gs1yuBOSHNE) is retained as a reference.
 
-> **Verification status (29 November 2026):** The final independent review of `PromptShield(3).zip` reported **73 pytest tests passing**, **7/7 integrity groups**, config PASS, **4/4 Streamlit AppTest pages** and a full isolated two-workspace Train/Validation/Test-independence replay PASS under Linux / Python 3.13.5. The project owner also confirmed successful local tests. The most recent separately documented Windows clean-copy test in the supplied records predates the final changes; rerun it on this exact packaged copy before making a new Windows clean-install claim.
+**Verification (15 December 2026):** **87 pytest tests PASS**, **7/7 integrity groups PASS**, frozen configuration PASS and all four Streamlit pages PASS under Linux / Python 3.13.5. The suite now includes real Analyze/Reveal/reset interactions. [Full source reconstruction](REPRODUCTION.md) independently downloads the pinned data, audits, trains, selects, evaluates and compares against the submission in a new directory. Its [execution receipt](outputs/reproducibility/full_source_rebuild.json) reports the exact comparison scope and fresh-fit SVM numerical variation.
 
-**Repository visibility (15 December 2026):** This repository is **public**. Its public status reflects the project owner's choice, not an independently verified authorization to redistribute all third-party dataset records; see [third-party data notices](THIRD_PARTY_DATA_NOTICES.md).
-
-**GitHub Actions clean-checkout verification (15 December 2026):** A fresh Ubuntu runner using Python 3.13 and the committed `requirements.lock.txt` successfully installed the project and passed `pip check`, **73/73 pytest tests**, **7/7 artifact integrity groups**, `build_config.py --check`, the Streamlit four-page smoke test, and `git_preflight.py`. See the [passing workflow run](https://github.com/ItzhakBista/PromptShield/actions/runs/49561319602). This does not independently resolve third-party dataset redistribution rights.
+**Public repository:** https://github.com/ItzhakBista/PromptShield . [GitHub Actions](https://github.com/ItzhakBista/PromptShield/actions/workflows/verification.yml) verifies each tested commit, including a fresh dependency installation and the full source rebuild. [Source notices](THIRD_PARTY_DATA_NOTICES.md) record the completed evidence review and the unresolved source-mapping facts; no blanket redistribution permission is claimed.
 
 ## 1. Purpose and boundaries
 
@@ -33,19 +31,16 @@ The dashboard loads **saved frozen pipelines and reports**. It does not call `.f
 - **Configuration:** `core`
 - **Pinned revision:** [`d7aaffe490e8704feba3c0444f5826a9ed1d3552`](https://huggingface.co/datasets/neuralchemy/Prompt-injection-dataset/commit/d7aaffe490e8704feba3c0444f5826a9ed1d3552)
 - **Fields:** `text`, `label`, `category`, `source`, `severity`, `group_id`, `augmented`, `tags`.
-- **Dataset card licensing:** the source dataset card identifies an Apache-2.0 repository-level license, but source-specific redistribution is **not yet cleared**. Review [Third-party data notices](THIRD_PARTY_DATA_NOTICES.md) and [Data provenance and sharing](DATA_PROVENANCE_AND_SHARING.md) before making the repository public or sharing the raw records. The unresolved `wildguard_judgecomp` subset is present in frozen Test data; a top-level license tag is not an independent permission grant.
+- **Source terms:** the pinned card declares Apache-2.0 while retaining applicable original-source terms. [Third-party notices](THIRD_PARTY_DATA_NOTICES.md) document upstream evidence, available license texts, full split inventories and the unresolved exact source mappings.
 - **Upstream source identifiers visible in the benchmark:** `neuralchemy_v1`, `hackaprompt`, `harmbench`, `harmbench_benign`, and `wildguard_judgecomp`, among others. These are values from the benchmark's `source` metadata, not independent license grants.
 
-Pinned upstream retrieval (this fetch **does not** apply this project's deduplication/audit decisions):
+Pinned upstream retrieval, before this project's audit/cleaning:
 
-```python
-from datasets import load_dataset
-raw = load_dataset(
-    "neuralchemy/Prompt-injection-dataset",
-    "core",
-    revision="d7aaffe490e8704feba3c0444f5826a9ed1d3552",
-)
+```bash
+python source_dataset.py
 ```
+
+This downloads the three immutable core Parquet files and checks their recorded SHA-256 values. The [complete reconstruction instructions](REPRODUCTION.md) specify a fresh clone, new environment, all commands and their inputs/outputs.
 
 ### Frozen cleaned partitions
 
@@ -92,7 +87,7 @@ Additional analysis includes: a Logistic Validation threshold sweep (21 threshol
 
 ## 4. Runtime and installation
 
-Development and verified clean-copy environment: **Windows 11, Python 3.13.17**, installed dependencies from the committed **`requirements.lock.txt`**. A matching `config.json` already exists; do **not** regenerate either file during normal installation. The project runs locally on CPU and does **not** require a paid LLM API or API key.
+Recorded development environment: **Windows 11, Python 3.13.17**, installed dependencies from the committed **`requirements.lock.txt`**. A matching `config.json` already exists; do **not** regenerate either file during normal installation. The project runs locally on CPU and does **not** require a paid LLM API or API key.
 
 For Windows, from the repository root:
 
@@ -104,13 +99,13 @@ py -3.13 -m venv .venv
 .\.venv\Scripts\python.exe -m streamlit run app.py
 ```
 
-Python **3.13.17** is the recorded development patch version. The updated `--check` accepts compatible Python 3.13 patch versions while retaining the original record. The final independent strict review installed the same 64 locked packages under **Linux / Python 3.13.5** and passed **73 tests**, all integrity/config checks, four Streamlit AppTest pages and the full Test-boundary replay. This supports cross-platform operation for the paths exercised, but does not establish all visual browser or upstream network-retrieval behavior. The most recent individually documented Windows clean-copy output in the supplied records predates the final patches; rerun on this copy before claiming a new Windows clean-install PASS. Windows-style paths in older manifests are normalized **on read** via `portable_paths.py`; original manifest hashes remain unchanged.
+Python **3.13.17** is the recorded development version; `--check` accepts compatible 3.13 patch versions. Current verification uses **Linux / Python 3.13.5** with the locked dependencies. No new Windows execution is claimed. Windows-style paths in historical manifests are normalized on read through `portable_paths.py`, preserving the frozen manifest hashes.
 
 If `app.py` cannot find `data/cleaned_dataset/`, `artifacts/models/`, or required `outputs/` files, restore the **frozen artifacts**, not a newly tuned Test benchmark. If GitHub hosting excludes large artifacts, document a separately verified download location and SHA-256 hashes; no such public download location is assumed here. Load `.joblib` files only from a trusted source.
 
 ## 5. Verification (current project)
 
-Regular verification commands (rerun after this patch):
+Regular read-only verification commands:
 
 ```powershell
 .\.venv\Scripts\python.exe -m pytest -q
@@ -118,7 +113,7 @@ Regular verification commands (rerun after this patch):
 .\.venv\Scripts\python.exe build_config.py --check
 ```
 
-**Latest independent review (29 November 2026):** **73/73 pytest tests PASS** under Linux / Python 3.13.5, **7/7 integrity groups PASS**, configuration PASS, four Streamlit AppTest pages PASS and the complete isolated Test-independence training/selection replay PASS. The user also reported successful local tests. Earlier Windows clean-copy output (61 tests) is historical and should not be presented as a final 73-test Windows clean-install run without a new execution on this exact package. The test suite covers frozen inference, the real six-message fixture, portable paths, UI rendering, reliability-bin boundaries, safe cache isolation and the threshold CLI.
+The current suite has **87 passing tests**, including actual AppTest clicks for prediction, separate recorded-label access, stale-result clearing after row/model/source/text changes, blank input and saved-score replay for all five methods. Integrity checks verify the original frozen evidence independently. To verify a separate Windows installation, run the script below on Windows; historical runs are not presented as a new execution.
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\verify_clean_install.ps1
@@ -144,12 +139,13 @@ The manual command above writes **only** to the specified directory, which can b
 
 ## 6. Reproduction and scientific provenance
 
-This project contains two distinct workflows:
+Use the included frozen artifacts for normal dashboard operation. For a complete source rebuild, use:
 
-1. **Frozen-artifact replay** (recommended for evaluation): install the pinned environment, load the original cleaned dataset, saved Pipelines and CSVs, run integrity tests and Streamlit. No training or model selection is performed.
-2. **Development-history scripts** (for research reproduction in a separate workspace only): inspect the pinned source, audit duplicate families and create the reviewed split, fit five text-only models using Train, select on Validation, execute supplementary experiments, then evaluate frozen models on Test once. These scripts are **not** a validated one-command rebuild; steps such as `finalize_data_audit.py` depend on previously created and reviewed audit files.
+```powershell
+.\.venv\Scripts\python.exe reproduce_project.py --output-dir ..\PromptShield-rebuilt
+```
 
-Main script chain: `explore_dataset.py` → `data_audit.py` / `review_near_duplicates.py` → `finalize_data_audit.py` → `eda.py` / `inspect_tfidf.py` → `baseline.py`, `naive_bayes.py`, `logistic_regression.py`, `linear_svm.py`, `random_forest.py` → `select_default_model.py` → `logistic_threshold_sweep.py`, `logistic_feature_experiments.py`, `repair_ngram_grid.py` → `evaluate_frozen_models.py`. The one-time Test evaluation must **not** be rerun or overwritten to tune parameters.
+[REPRODUCTION.md](REPRODUCTION.md) gives fresh-clone commands for Windows and Linux/macOS, every stage's inputs/outputs, log locations and the executed comparison scope. The new output directory starts without data/models/results; the source repository remains read-only. [Execution evidence](outputs/reproducibility/full_source_rebuild.json) records the completed run. Fresh-fit SVM margins/AP/PR can vary numerically between environments despite identical class predictions and Validation selection; the receipt reports this rather than claiming bit-identical training. Frozen-model replay still uses the original `atol=1e-8, rtol=1e-7`.
 
 ### Files expected in the evaluation artifact tree
 
@@ -165,7 +161,7 @@ Main script chain: `explore_dataset.py` → `data_audit.py` / `review_near_dupli
 | `verify_training_selection_boundary.py` | Separate temporary two-run full training and selection Test-independence verifier |
 | `ai_log.md` | AI design/coding/verification log, including corrected proposals |
 | `report.pdf` | Corrected 16-page academic report, included at repository root |
-| [Demo recording on YouTube](https://youtu.be/gs1yuBOSHNE) | About 3 minutes (3:23); linked for submission; assessor access should be checked |
+| [Final MP4 recording](demo/PromptShield_demo_final.mp4) | Complete demonstration including a real CSV export and downloaded-file preview |
 
 ### Limitations and responsible interpretation
 
@@ -173,18 +169,8 @@ Main script chain: `explore_dataset.py` → `data_audit.py` / `review_near_dupli
 - Word unigram TF-IDF misses many obfuscated/unseen tokens; 46 Validation messages yielded zero features.
 - The frozen SVM has **30 false positives / 11 false negatives on Test**, with Test FPR **0.076923**. Its signed margin cannot be interpreted as an attack probability.
 - Some source subsets have much larger error rates despite high overall F1. These are diagnostic findings, not permission to tune on Test.
-- `config.json` documents the frozen experiment; old development scripts do not all consume it as a unified input. A clean-copy *artifact replay* is not a from-scratch training proof. The independent two-workspace boundary replay checks training/selection independence, but does not recreate the original audit or change the frozen Test benchmark.
+- `config.json` describes the frozen experiment. The separate tested source-rebuild runner executes the documented scripts in a new workspace and compares their outputs; it does not retune or replace the submitted benchmark.
 
-## 7. Submission checklist
+## 7. Final submission
 
-- [x] Corrected academic [`report.pdf`](report.pdf) included (16 pages; four course-required parts).
-- [x] [`ai_log.md`](ai_log.md), frozen models, scores and scientific outputs included.
-- [x] Latest independent review: 73 tests, 7 integrity groups, config, 4 AppTest pages, training/Test-independence replay PASS.
-- [x] Fresh GitHub checkout verification in GitHub Actions: dependencies, 73 tests, 7 integrity groups, config and all four Streamlit pages PASS ([run evidence](https://github.com/ItzhakBista/PromptShield/actions/runs/49561319602)).
-- [ ] Resolve upstream-data terms before external sharing/publication; see [`DATA_PROVENANCE_AND_SHARING.md`](DATA_PROVENANCE_AND_SHARING.md).
-- [x] Add a demonstration recording link: [YouTube video](https://youtu.be/gs1yuBOSHNE) (assessor playback/access still to be verified).
-- [x] GitHub repository is public: https://github.com/ItzhakBista/PromptShield .
-- [ ] Submit the final full Git commit SHA and verify that the course assessor can open the repository and YouTube demonstration.
-- [ ] Confirm the redistribution terms of third-party records. The repository is public, but source-specific permission has not been independently established; see [`THIRD_PARTY_DATA_NOTICES.md`](THIRD_PARTY_DATA_NOTICES.md).
-
-See [`GITHUB_SUBMISSION_STEPS.md`](GITHUB_SUBMISSION_STEPS.md) for detailed instructions and run `git_preflight.py` before committing.
+See [SUBMISSION_CHECKLIST.md](SUBMISSION_CHECKLIST.md) and [GITHUB_SUBMISSION_STEPS.md](GITHUB_SUBMISSION_STEPS.md). Submit the public repository URL, the **full final 40-character SHA** obtained with `git rev-parse HEAD` after the last commit, and the [final recording](demo/PromptShield_demo_final.mp4). Use the new SHA after applying changes, not the historical review SHA. The remaining source-mapping questions are stated explicitly in [THIRD_PARTY_DATA_NOTICES.md](THIRD_PARTY_DATA_NOTICES.md).

@@ -1,84 +1,53 @@
-# PromptShield — GitHub submission steps
+# PromptShield — final GitHub submission
 
-This directory is a **review candidate**, prepared from `PromptShield(3).zip` plus the corrected 16-page `report.pdf`. The original project has not been modified.
+The existing public repository is https://github.com/ItzhakBista/PromptShield . Use its current remote/history. No new private repository or access invitation is needed.
 
-## 1. Verify files locally
+## Verify the submitted checkout
 
-From the extracted `PromptShield` folder in PowerShell:
+From the repository root in Windows PowerShell:
 
 ```powershell
 py -3.13 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.lock.txt
+.\.venv\Scripts\python.exe -m pip check
 .\.venv\Scripts\python.exe -m pytest -q
 .\.venv\Scripts\python.exe verify_project_integrity.py --no-report
 .\.venv\Scripts\python.exe build_config.py --check
+.\.venv\Scripts\python.exe smoke_dashboard.py
+.\.venv\Scripts\python.exe git_preflight.py
 .\.venv\Scripts\python.exe -m streamlit run app.py
 ```
 
-For deeper verification:
+The suite includes actual Analyze -> Reveal -> changed-input/model/source AppTest interactions. For the separate full-source rebuild:
 
 ```powershell
-.\.venv\Scripts\python.exe verify_training_selection_boundary.py
+.\.venv\Scripts\python.exe reproduce_project.py --output-dir ..\PromptShield-rebuilt
 ```
 
-`git_preflight.py` checks repository structure, frozen model hashes, large files and a limited secret-pattern sample (it is not a full security audit):
+[REPRODUCTION.md](REPRODUCTION.md) specifies fresh-clone Linux/macOS commands, every stage's input/output, logs and numerical-comparison scope. The separate two-workspace boundary check is `python verify_training_selection_boundary.py`.
+
+## Materials for the assessor
+
+- [report.pdf](report.pdf): corrected 16-page academic report.
+- [ai_log.md](ai_log.md): design, implementation and verification record.
+- [demo/PromptShield_demo_final.mp4](demo/PromptShield_demo_final.mp4): complete final recording, including an actual CSV download and a preview of the downloaded file.
+- Earlier YouTube version: https://youtu.be/gs1yuBOSHNE . The repository MP4 is the complete final recording to assess.
+- Frozen models, cleaned data, selection manifest and scientific results are included.
+- [THIRD_PARTY_DATA_NOTICES.md](THIRD_PARTY_DATA_NOTICES.md): source evidence, attribution, available license texts and unresolved source mapping. Documentation is not an invented permission grant.
+- [GitHub Actions](https://github.com/ItzhakBista/PromptShield/actions): execution evidence for the tested commit.
+
+## Supply the exact final commit
+
+After the last code, documentation or video change has been committed and pushed:
 
 ```powershell
-.\.venv\Scripts\python.exe git_preflight.py
-```
-
-## 2. License check before upload
-
-Read `DATA_PROVENANCE_AND_SHARING.md`. **Do not make this candidate public or share it externally** until the relevant source-message permissions/terms are confirmed. Academic private access may be an appropriate way to submit, subject to the upstream conditions and the instructor's access requirements.
-
-## 3. Create a GitHub repository
-
-Create a new **Private** repository called `PromptShield` at https://github.com/new . Do **not** initialize it with a generated README, .gitignore or LICENSE: those files are already managed here (and the project's own software license is still the author's choice).
-
-Then, in the extracted folder:
-
-```powershell
-git init
-git branch -M main
-git add .
 git status --short
-git diff --cached --stat
-git commit -m "Submit PromptShield final project"
-git remote add origin https://github.com/YOUR_USERNAME/PromptShield.git
-git push -u origin main
 git rev-parse HEAD
+git remote get-url origin
 ```
 
-**Replace `YOUR_USERNAME` with your real GitHub username.** Never put passwords or access tokens in source files. The repository URL and full 40-character commit SHA must be included in the submission. If you're working in an existing Git repo, use its current remote/history instead of calling `git init` again.
+Submit the repository URL, full 40-character SHA and final recording link through the course system. Verify that GitHub shows that SHA and its workflow passes. Do not submit historical review SHA `31ad0b37d24d0b22598e433c5acedefea8d4ea8d` after these corrections. A tracked file cannot contain its own final commit SHA: editing the file changes the SHA.
 
-## 4. Review visibility and access
+Open the public repository and final MP4 without a signed-in session. If the GitHub file viewer does not play the MP4 inline, use its Download/raw link.
 
-On GitHub: **Settings -> Collaborators** (or **Collaborators & teams**) -> invite the assessor to the private repository. They must accept the invitation. If the assessor requires a public repository, resolve source-data rights first, or supply approved externally accessible artifacts and test those instructions from a fresh clone.
-
-## 5. Finish the recording
-
-Record about 3 minutes, demonstrating:
-- Analyze a Test message, then separately reveal its label;
-- Compare Models: view a confusion matrix and precision-recall curve;
-- Inspect Model Behaviour: investigate one actual error;
-- Export a CSV.
-
-Add the actual recording/link to README before the final commit. Record the **commit hash after** any change to README, report, recording or artifacts.
-
-## 6. Before handing in
-
-- [ ] All 73 tests + integrity/config run on **this exact extracted package**
-- [ ] `git_preflight.py` reports no ERROR
-- [ ] Upstream data redistributing/access terms reviewed
-- [ ] App runs from fresh installation with included trusted data/models
-- [ ] `report.pdf`, `ai_log.md`, `requirements.lock.txt` and models exist in repository
-- [ ] Demo file/link is present and works
-- [ ] GitHub URL, full commit hash, assessor access verified
-
-## 7. What's deliberately excluded
-
-- `.venv`, Python/pytest caches, the stale mutated-Test Arrow cache;
-- `PromptShield_report_inputs.zip`, older patch/change-log instructions that are not needed for evaluating the final implementation;
-- `.git` history and any machine-specific secrets.
-
-No saved model, legitimate data file, frozen metric, or scientific plot was recomputed or edited in this packaging step.
+Virtual environments, credentials, caches, raw download caches and local reproduction logs are ignored. Required frozen scientific artifacts and report.pdf remain tracked. Do not regenerate the frozen Test benchmark in the submission directory to improve results.

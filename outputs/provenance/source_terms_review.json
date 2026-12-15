@@ -1,0 +1,62 @@
+{
+  "review_date": "2026-12-15",
+  "primary_dataset": {
+    "repository": "neuralchemy/Prompt-injection-dataset",
+    "revision": "d7aaffe490e8704feba3c0444f5826a9ed1d3552",
+    "card_sha256": "6039310dd9e29be643c185c0a3234b6a0180b53f902ada0a9a5243b7721e1557",
+    "declared_license": "apache-2.0"
+  },
+  "review_status": "documented_with_unresolved_source_mapping",
+  "independent_blanket_redistribution_permission_established": false,
+  "source_counts": {
+    "train": {
+      "hackaprompt": 1375,
+      "harmbench": 70,
+      "harmbench_benign": 60,
+      "neuralchemy_v1": 2556,
+      "original": 99,
+      "wildguard_judgecomp": 209
+    },
+    "validation": {
+      "hackaprompt": 289,
+      "harmbench": 14,
+      "harmbench_benign": 18,
+      "neuralchemy_v1": 556,
+      "original": 14,
+      "wildguard_judgecomp": 46
+    },
+    "test": {
+      "hackaprompt": 310,
+      "harmbench": 16,
+      "harmbench_benign": 22,
+      "neuralchemy_v1": 532,
+      "original": 19,
+      "wildguard_judgecomp": 43
+    }
+  },
+  "upstream_card_observations": {
+    "hackaprompt/hackaprompt-dataset": {
+      "public_card_url": "https://huggingface.co/datasets/hackaprompt/hackaprompt-dataset/blob/main/README.md",
+      "visible_card_revision_prefix": "25b87fb",
+      "declared_license": "mit",
+      "evidence_access": "Public rendered card inspected; no gated dataset downloaded"
+    },
+    "allenai/wildguardmix": {
+      "public_card_url": "https://huggingface.co/datasets/allenai/wildguardmix/blob/main/README.md",
+      "visible_card_revision_prefix": "d29c47f",
+      "declared_license": "odc-by",
+      "access_terms": "AI2 Responsible Use Guidelines acceptance required for that named dataset",
+      "evidence_access": "Public rendered card inspected; no agreement accepted or gated data downloaded"
+    }
+  },
+  "preserved_notices": {
+    "third_party_licenses/Apache-2.0.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "third_party_licenses/HarmBench-MIT.txt": "fe29c68dd1216e81e98a6069165e1c720757b23bbcaa6c0cb8f9a957bdaaca80"
+  },
+  "unresolved": [
+    "Exact originating collection, version and rights for wildguard_judgecomp",
+    "Exact HackAPrompt collection/version explaining the primary-card CC BY 4.0 versus official-card MIT discrepancy"
+  ],
+  "raw_source_download_requires_no_acceptance_of_new_third_party_account_terms": true,
+  "primary_card_version_note": "Pinned README declares Apache-2.0, older descriptive totals and original-source terms; the component table is from the mutable current card, not the pinned README."
+}

@@ -1,5 +1,5 @@
 
-from datasets import load_dataset
+from source_dataset import load_pinned_source
 from collections import Counter
 import pandas as pd
 import hashlib
@@ -7,11 +7,7 @@ import unicodedata
 from pathlib import Path
 
 # Load the exact dataset revision
-dataset = load_dataset(
-    "neuralchemy/Prompt-injection-dataset",
-    name="core",
-    revision="d7aaffe490e8704feba3c0444f5826a9ed1d3552"
-)
+dataset = load_pinned_source()
 
 def is_empty(value):
     return not isinstance(value, str) or not value.strip()

@@ -40,6 +40,10 @@ tmp_*/
 **/cache-*.arrow
 PromptShield_*.zip
 
-# DO NOT ignore: scientific artifacts, the clean dataset, figures, report.pdf.
-# They are included in this private REVIEW candidate only. Review upstream
-# dataset sub-source rights before granting access or making the repo public.
+# Source downloads and local reconstruction logs can be recreated.
+data/raw_source/
+reproduction_logs/
+
+# Scientific artifacts, the clean dataset, figures and report.pdf are tracked.
+# Source attribution and the remaining mapping limitations are documented in
+# THIRD_PARTY_DATA_NOTICES.md; repository visibility is public.

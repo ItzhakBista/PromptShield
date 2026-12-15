@@ -1,55 +1,46 @@
-# Third-party dataset notices — verification in progress
+# Third-party data attribution and terms evidence
 
-> **Status: public repository; source-specific redistribution rights have NOT been independently verified as of 2026-12-15.**
-> This file supplies source attribution and research references; it is not a license grant, proof of permission, or legal opinion. The project owner made the GitHub repository public on 2026-12-15. This action does not itself establish rights to redistribute the included third-party texts.
+Evidence review: 15 December 2026. Repository visibility: public. Observed declarations below are distinguished from unverified source mappings; this document is not a blanket permission grant.
 
-## Primary curated dataset
+## Primary source and modifications
 
-- **NeurAlchemy — Prompt Injection & Jailbreak Detection Dataset**, `core` configuration.
-- Source: https://huggingface.co/datasets/neuralchemy/Prompt-injection-dataset
-- Exact imported revision: https://huggingface.co/datasets/neuralchemy/Prompt-injection-dataset/commit/d7aaffe490e8704feba3c0444f5826a9ed1d3552
-- Repository metadata: Apache License 2.0 (https://www.apache.org/licenses/LICENSE-2.0).
-- **Change notice:** PromptShield performs a separate, documented cross-split audit and removal of 26 records, retaining 6,248 records; it adds no license rights to the underlying texts. The full cleaning and split provenance is in `outputs/audit/` and `README.md`.
+NeurAlchemy (2026), *Prompt Injection and Jailbreak Detection Dataset*, Hugging Face: https://huggingface.co/datasets/neuralchemy/Prompt-injection-dataset . Imported configuration: `core`, revision `d7aaffe490e8704feba3c0444f5826a9ed1d3552`.
 
-Citation:
+The [pinned README](https://huggingface.co/datasets/neuralchemy/Prompt-injection-dataset/blob/d7aaffe490e8704feba3c0444f5826a9ed1d3552/README.md) declares Apache-2.0 and preserves original-source terms where applicable. Its older descriptive total is not the count of the imported core files. The [current card](https://huggingface.co/datasets/neuralchemy/Prompt-injection-dataset) supplies an additional component table; that mutable table is not the exact pinned README. These versions must not be conflated.
 
-> NeurAlchemy (2026), *Prompt Injection and Jailbreak Detection Dataset*, Hugging Face, https://huggingface.co/datasets/neuralchemy/Prompt-injection-dataset .
+PromptShield excludes 26 records under its documented group/duplicate policy, retaining 6,248 original texts. Labels are not rewritten. Decisions are in outputs/audit/split_manifest.csv. The [Apache-2.0 text](third_party_licenses/Apache-2.0.txt) is preserved.
 
-## Source components named by the primary dataset card
+## Inventory computed from all retained rows
 
-| Component/source label | Source and publicly documented terms | Required follow-up |
+| Recorded source | Train | Validation | Test | Total |
+| --- | ---: | ---: | ---: | ---: |
+| original | 99 | 14 | 19 | 132 |
+| neuralchemy_v1 | 2,556 | 556 | 532 | 3,644 |
+| hackaprompt | 1,375 | 289 | 310 | 1,974 |
+| harmbench | 70 | 14 | 16 | 100 |
+| harmbench_benign | 60 | 18 | 22 | 100 |
+| wildguard_judgecomp | 209 | 46 | 43 | 298 |
+| **Total** | **4,369** | **937** | **942** | **6,248** |
+
+## Evidence and treatment
+
+| Component | Public primary evidence | Treatment and remaining limit |
 | --- | --- | --- |
-| NeurAlchemy original and handcrafted negatives (`original`, `neuralchemy_v1` where applicable) | Primary dataset lists Apache-2.0; exact mapping/ownership must be confirmed | Preserve Apache notices, attribution and alteration notice; confirm source ownership. |
-| HackAPrompt (`hackaprompt`) | Primary dataset says CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), but the [official HackAPrompt dataset card](https://huggingface.co/datasets/hackaprompt/hackaprompt-dataset) identifies MIT (https://opensource.org/licenses/MIT). A separate official Pliny dataset uses CC BY 4.0. | Identify **which collection and version** supplied these rows; comply with its actual terms, preserve creator/license notices and citations. |
-| HarmBench goals and benign counterparts (`harmbench`, `harmbench_benign`) | Primary card says MIT; [upstream HarmBench LICENSE](https://github.com/centerforaisafety/HarmBench/blob/main/LICENSE) is MIT, Copyright (c) 2024 centerforaisafety. | Confirm actual rows and carry the required upstream license/copyright notice for redistributed material. |
-| WildGuard / JudgeComparison (`wildguard_judgecomp`) | Primary dataset card states **“Research”**, without an explicit source-specific redistribution grant. The potentially related [AllenAI WildGuardMix dataset](https://huggingface.co/datasets/allenai/wildguardmix) states ODC-BY (https://opendatacommons.org/licenses/by/1-0/) and is **gated**, requiring acceptance of AI2 Responsible Use Guidelines. | **BLOCKER**: confirm which original WildGuard/JudgeComparison resource each row came from; verify actual applicable license, access conditions, redistribution rights and any required notices or obtain a written grant from an authorized rights holder. Do not assume the WildGuardMix license covers unidentified JudgeComparison rows or supersedes an access agreement. |
+| NeurAlchemy original/handcrafted data | Primary repository declares Apache-2.0 | Preserve attribution, license text and alteration notice. A source label alone does not prove authorship of every row. |
+| HarmBench goals and benign counterparts | [Official LICENSE](https://github.com/centerforaisafety/HarmBench/blob/main/LICENSE): MIT, Copyright (c) 2024 centerforaisafety | Full [upstream MIT notice](third_party_licenses/HarmBench-MIT.txt) retained. Its terms are not extended to unrelated sources. |
+| HackAPrompt | [Official card](https://huggingface.co/datasets/hackaprompt/hackaprompt-dataset/blob/main/README.md), visible revision 25b87fb, declares MIT. Current merged card says CC BY 4.0. | Both declarations and their mismatch are recorded. Exact imported collection/version is unverified; no invented copyright notice or unilateral replacement license is supplied. |
+| WildGuard / JudgeComparison | Current merged card says Research without an exact originating collection/license URI. [Official WildGuardMix card](https://huggingface.co/datasets/allenai/wildguardmix/blob/main/README.md), visible revision d29c47f, declares ODC-BY and an access agreement. | WildGuardMix is a candidate reference, not a proven mapping for these 298 rows. Its terms are not asserted to cover unidentified JudgeComparison material. |
 
-The `source` field in a merged dataset is **provenance metadata, not a permission grant**. The upstream repository's top-level Apache-2.0 tag does not, by itself, establish that it can relicense independently sourced data.
+## Citations and linked terms
 
-### Evidence that the uncertain subset is included in this project
+- HarmBench: Mantas Mazeika et al. (2024), *HarmBench: A Standardized Evaluation Framework for Automated Red Teaming and Robust Refusal*, https://arxiv.org/abs/2402.04249 and https://github.com/centerforaisafety/HarmBench .
+- HackAPrompt: Sander Schulhoff et al. (2023), *Ignore This Title and HackAPrompt: Exposing Systemic Vulnerabilities of LLMs Through a Global Prompt Hacking Competition*, https://arxiv.org/abs/2311.16119 . This citation does not identify which collection/version the aggregator used.
+- WildGuard: *WildGuard: Open One-stop Moderation Tools for Safety Risks, Jailbreaks, and Refusals of LLMs*, https://arxiv.org/abs/2406.18495 .
+- Candidate WildGuardMix terms: https://opendatacommons.org/licenses/by/1-0/ and https://allenai.org/responsible-use.pdf . These describe that named resource, not a confirmed grant for every merged wildguard_judgecomp row.
+- The official HackAPrompt card itself supplies a license declaration, not an identified copyright-holder notice for the aggregator's unknown version. No generic MIT notice with invented ownership is substituted.
 
-The frozen Test diagnostics in `outputs/evaluation/default_error_groups.csv` contain **43 test rows** with source `wildguard_judgecomp` (30 benign labels, 13 attack labels). `outputs/evaluation/default_top_test_errors.csv` includes text-bearing examples from that subset. This is **Test only**; it does not measure the number of such rows in Train or Validation.
+## Precise unresolved fact
 
-Potential redistribution surfaces in this repository include:
+Closing source-specific authorization requires an authoritative originating collection/version and mapping for wildguard_judgecomp, plus the correct HackAPrompt collection/version and actual terms/notices. No new permission was obtained and no gated data access agreement was accepted on the owner's behalf.
 
-- `data/cleaned_dataset/` (retained raw source messages);
-- `outputs/audit/` (potential record excerpts);
-- text-bearing `outputs/eda/`, `outputs/evaluation/`, `predictions.csv` and report excerpts where present.
-
-## Publication decision
-
-**The repository has been made public by its owner. Outstanding source-identification and permission questions above remain unresolved in this review; public availability is not proof of redistribution rights.** A private course submission, if necessary, must also comply with any actual access/use restrictions; private visibility alone does not grant redistribution rights.
-
-For ODC-BY-covered material, attribution/license URI and original notices must accompany publicly conveyed databases or derived databases; see https://opendatacommons.org/licenses/by/1-0/ . For MIT-covered material, retain applicable license and copyright notices; see https://opensource.org/license/mit . For CC BY 4.0-covered material, provide credit, a license link and an indication of changes, as applicable.
-
-This repository does not assert a single permissive license for all third-party data or any right to sublicense upstream texts. Software licensing for PromptShield's original code is independent of third-party dataset rights.
-
-## Outstanding questions for NeurAlchemy / original rightsholder
-
-1. What is the **exact originating dataset, version, publisher, row mapping and license** for `wildguard_judgecomp` (including the “JudgeComparison” part)?
-2. Does the authorized rights holder permit **rehosting the original and cleaned prompt texts** (in a publicly accessible GitHub repository), including their inclusion in saved analysis CSVs and examples?
-3. Does use of the WildGuardMix source, if confirmed, require acceptance of AI2 Responsible Use Guidelines, and would those conditions allow public redistribution?
-4. Which exact HackAPrompt dataset/version was used, and why does the merged card list CC BY 4.0 when the original HackAPrompt dataset card lists MIT?
-5. Are there additional source notices, copyright statements, downstream restrictions, or model-artifact distribution conditions to preserve?
-
-Written, source-specific clarification and retained copies/links to the relevant original licenses are the condition for closing this review.
+Machine-readable evidence and notice hashes: outputs/provenance/source_terms_review.json. Source texts occur in the clean dataset and some audit, EDA, evaluation and report excerpts. Historical Git commits can also contain them; deleting only a current-tree file would not remove historical copies.

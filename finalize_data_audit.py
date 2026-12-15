@@ -13,7 +13,8 @@ import hashlib
 import unicodedata
 
 import pandas as pd
-from datasets import Dataset, DatasetDict, load_dataset
+from datasets import Dataset, DatasetDict
+from source_dataset import load_pinned_source
 
 DATASET_ID = "neuralchemy/Prompt-injection-dataset"
 REVISION = "d7aaffe490e8704feba3c0444f5826a9ed1d3552"
@@ -122,7 +123,7 @@ def main():
         raise FileExistsError(
             f"{CLEAN_DIR} already exists. Back it up or remove it before regenerating."
         )
-    raw = load_dataset(DATASET_ID, name="core", revision=REVISION)
+    raw = load_pinned_source()
 
     rows = []
     for split in SPLITS:

@@ -1,4 +1,4 @@
-"""Read-only checks for a PromptShield GitHub review candidate. Python standard library only."""
+"""Read-only checks for the public PromptShield submission. Standard library only."""
 from __future__ import annotations
 import hashlib
 import json
@@ -10,12 +10,18 @@ REQUIRED = [
     'README.md', '.gitignore', 'DATA_PROVENANCE_AND_SHARING.md',
     'app.py', 'ai_log.md', 'report.pdf', 'requirements.lock.txt',
     'config.json', 'selection_manifest.json', 'metrics.csv', 'predictions.csv',
+    'REPRODUCTION.md', 'reproduce_project.py', 'source_dataset.py',
+    'test_analyze_prompt_interactions.py', 'THIRD_PARTY_DATA_NOTICES.md',
+    'third_party_licenses/Apache-2.0.txt', 'third_party_licenses/HarmBench-MIT.txt',
+    'outputs/provenance/source_terms_review.json',
+    'outputs/reproducibility/full_source_rebuild.json',
+    'demo/PromptShield_demo_final.mp4',
     'data/cleaned_dataset/dataset_dict.json',
     'data/cleaned_dataset/train/data-00000-of-00001.arrow',
     'data/cleaned_dataset/validation/data-00000-of-00001.arrow',
     'data/cleaned_dataset/test/data-00000-of-00001.arrow',
 ]
-IGNORED_DIRS = {'.venv', 'venv', 'env', '.git', '__pycache__', '.pytest_cache', '.mypy_cache', '.ruff_cache'}
+IGNORED_DIRS = {'.venv', 'venv', 'env', '.git', '__pycache__', '.pytest_cache', '.mypy_cache', '.ruff_cache', 'raw_source', 'reproduction_logs'}
 WARN_SIZE = 50 * 1024 * 1024
 SECRET_MARKERS = {
     'PEM private key': re.compile(r'-----BEGIN (?:RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----'),
@@ -54,9 +60,14 @@ def main() -> int:
         errors.append(f'Could not validate frozen model manifest: {e}')
     readme = (ROOT/'README.md').read_text(encoding='utf-8') if (ROOT/'README.md').is_file() else ''
     youtube_link = re.search(r'https?://(?:www\.)?(?:youtu\.be/|youtube\.com/watch\?v=)[A-Za-z0-9_-]+', readme)
-    if not ((ROOT/'demo.mp4').exists() or (ROOT/'DEMO_VIDEO_URL.txt').exists() or youtube_link):
+    if not ((ROOT/'demo/PromptShield_demo_final.mp4').exists() or (ROOT/'demo.mp4').exists() or (ROOT/'DEMO_VIDEO_URL.txt').exists() or youtube_link):
         warnings.append('Demo recording/link not yet present. Required for final submission.')
-    warnings.append('Dataset redistribution rights still require explicit review (see DATA_PROVENANCE_AND_SHARING.md).')
+    try:
+        review=json.loads((ROOT/'outputs/provenance/source_terms_review.json').read_text('utf-8'))
+        if review.get('independent_blanket_redistribution_permission_established') is not True:
+            warnings.append('Source-terms evidence is documented; exact wildguard_judgecomp and HackAPrompt source mapping remains unresolved (THIRD_PARTY_DATA_NOTICES.md).')
+    except (OSError, ValueError) as exc:
+        errors.append(f'Could not read source-terms review evidence: {exc}')
     print(f'Checked {len(all_files)} non-local files in {ROOT}')
     for item in errors: print('[ERROR]',item)
     for item in warnings: print('[WARN]',item)

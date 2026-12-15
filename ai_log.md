@@ -134,3 +134,14 @@ The project used AI assistance extensively, but the key scientific choices were 
 - The dataset's attack/benign labels are benchmark annotations; successful prediction of `label=1` is **not** a demonstration of successful exploitation.
 - The independent-C bigram correction came **after** initial Test evaluation and must be disclosed as such.
 - This log is a factual, paraphrased summary of the recorded collaboration. The developer must verify authorship claims and attach authentic prompt/chat evidence if explicitly required by the course. It should not be represented as a verbatim transcript.
+
+
+## Interaction 14 — Final submission corrections (15 December 2026)
+
+- **Task / request:** Fix the final reviews: missing explicit source-rebuild commands and logs, submitted Analyze/Reveal interaction tests, source-term evidence, stale submission instructions and the CSV demonstration.
+- **Implementation:** Added immutable Parquet retrieval with SHA-256 verification and an isolated full-source runner; promoted real AppTest prediction/reveal/reset coverage into the repository; updated public-repository instructions, final-SHA procedure, notices and final recording.
+- **Corrected approach:** A first reconstruction omitted the Streamlit theme config; the full pytest run caught this and the runner now copies that source configuration. A strict cross-platform numeric comparison exposed newly fitted SVM margin/AP variation. The accepted solution reports it and checks each result against its own fitted model; it does not alter the original artifacts or silently widen frozen-model replay tolerances.
+- **Source evidence:** Read the pinned source card and current official upstream cards; distinguish the pinned README from later mutable attributions. Preserved available Apache/MIT notices and counted every source across all splits. Rejected treating a generic license or checklist edit as permission for unidentified WildGuard/JudgeComparison rows. The external mapping/permission question remains explicit.
+- **Verification:** The submitted suite passes 87 tests, including 14 new UI/guard regressions. The source runner retains actual stage commands, logs, checksums and its comparison receipt. The CSV supplement records an actual browser download and verifies its bytes against the frozen metrics file.
+- **Evidence:** source_dataset.py, reproduce_project.py, REPRODUCTION.md, test_analyze_prompt_interactions.py, test_reproduction_guards.py, outputs/reproducibility/, outputs/provenance/, third_party_licenses/, demo/, and the commit-specific CI logs.
+- **Chronology:** These are later submission corrections; they do not change the original scientific choices or make the earlier supplementary bigram experiment pre-Test.

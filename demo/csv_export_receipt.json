@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "action": "Clicked actual Streamlit Download Test metrics button and saved browser download",
+  "filename": "metrics.csv",
+  "bytes": 1944,
+  "sha256": "32f18f6b445fb2cd2f458b0e1bdba404439be58bb0f29a64185705393bdb388e",
+  "matches_frozen_file": true,
+  "preview": "Selected actual downloaded columns; no result values invented or recomputed"
+}

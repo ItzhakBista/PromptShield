@@ -1,17 +1,19 @@
-# PromptShield — Final submission checklist
+# PromptShield — final submission checklist
 
-- [x] Four-page Streamlit application and scientific artifacts included
-- [x] Dataset/core revision recorded; frozen Test evaluation and default SVM preserved
-- [x] 73 tests + 7 integrity groups and isolated full Test-boundary replay (independent final review)
-- [x] `report.pdf` included and corrected (16 pages)
-- [x] `ai_log.md` and exact pinned dependency lock included
-- [x] `.venv` and stale mutation cache excluded from this candidate
-- [ ] Review source-subset redistribution/use terms (see `DATA_PROVENANCE_AND_SHARING.md`)
-- [x] Owner-reported Windows test run: 73/73 pytest PASS, 7/7 integrity PASS and config PASS (local working directory; not a documented clean install of a fresh clone).
-- [x] Independent GitHub Actions fresh checkout/installation (Ubuntu, Python 3.13): 73/73 pytest, 7/7 integrity, config, four Streamlit pages and preflight PASS ([passing run](https://github.com/ItzhakBista/PromptShield/actions/runs/49561319602)).
-- [x] Demo link added to README: https://youtu.be/gs1yuBOSHNE (3:23; assessor playback/access still to be verified)
-- [x] Repository visibility set to Public; repository link: https://github.com/ItzhakBista/PromptShield
-- [ ] Submit the final GitHub URL and exact commit SHA in the course submission; verify the instructor can access the YouTube demo
-- [ ] Independent source-specific data redistribution permission review remains incomplete (see `THIRD_PARTY_DATA_NOTICES.md`)
+- [x] Existing public repository: https://github.com/ItzhakBista/PromptShield .
+- [x] Four-page app, cleaned dataset, fitted pipelines and frozen scientific results.
+- [x] Corrected 16-page report.pdf, ai_log.md, configuration and dependency lock.
+- [x] Tests include real Analyze -> Reveal -> changes of row/model/source/text.
+- [x] Full-source reconstruction command with exact inputs/outputs and a retained execution receipt.
+- [x] Pinned source-file SHA-256 checks, audit policy and cleaned membership verified.
+- [x] Fresh-fit SVM numerical variation is reported separately from identical classifications and selection.
+- [x] CI runs the suite, integrity/config checks, all pages and full-source reconstruction, retaining logs.
+- [x] Final MP4 includes an actual CSV download and a preview of downloaded bytes.
+- [x] Source evidence, full inventory, attribution and available license texts documented.
 
-An independently assessed 100/100 implementation score is **not** a substitute for completing submission requirements.
+## External facts still requiring action
+
+- [ ] Establish the exact original collection/version and applicable terms for `wildguard_judgecomp`, and resolve the HackAPrompt collection/version mismatch. Evidence is in THIRD_PARTY_DATA_NOTICES.md; no permission is claimed merely because the repository is public.
+- [ ] Submit the final repository URL, full final SHA and recording link through the course system. Get the SHA with `git rev-parse HEAD` after the last commit.
+
+The earlier YouTube upload remains a reference; the repository MP4 is the complete final demonstration. Linux/Python 3.13 execution is evidenced. No new Windows execution is claimed without running it.

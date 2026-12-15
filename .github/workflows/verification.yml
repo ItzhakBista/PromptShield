@@ -3,6 +3,7 @@ name: PromptShield verification
 on:
   push:
     branches: [main]
+  pull_request:
   workflow_dispatch:
 
 permissions:
@@ -34,7 +35,7 @@ jobs:
           python -m pip install -r requirements.lock.txt
           python -m pip check
 
-      - name: Run 73 regression tests
+      - name: Run regression tests including Analyze and Reveal interactions
         run: python -m pytest -q
 
       - name: Verify saved datasets, models and metrics
@@ -48,3 +49,16 @@ jobs:
 
       - name: GitHub submission preflight
         run: python git_preflight.py
+
+      - name: Rebuild from pinned upstream source in an empty workspace
+        run: python reproduce_project.py --output-dir "$RUNNER_TEMP/PromptShield-rebuilt"
+
+      - name: Preserve source-rebuild receipt and stage logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: source-rebuild-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/PromptShield-rebuilt/reproduction_report.json
+            ${{ runner.temp }}/PromptShield-rebuilt/reproduction_logs/
+          if-no-files-found: warn
