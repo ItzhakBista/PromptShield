@@ -7,6 +7,8 @@
 
 > **Verification status (29 November 2026):** The final independent review of `PromptShield(3).zip` reported **73 pytest tests passing**, **7/7 integrity groups**, config PASS, **4/4 Streamlit AppTest pages** and a full isolated two-workspace Train/Validation/Test-independence replay PASS under Linux / Python 3.13.5. The project owner also confirmed successful local tests. The most recent separately documented Windows clean-copy test in the supplied records predates the final changes; rerun it on this exact packaged copy before making a new Windows clean-install claim.
 
+**Repository visibility (15 December 2026):** This repository is **public**. Its public status reflects the project owner's choice, not an independently verified authorization to redistribute all third-party dataset records; see [third-party data notices](THIRD_PARTY_DATA_NOTICES.md).
+
 ## 1. Purpose and boundaries
 
 PromptShield predicts the **recorded benchmark annotation** from message text (`0 = benign`, `1 = attack`). This does not establish whether an attack would succeed against an LLM. Only `text` enters the classifiers; fields such as `category`, `source`, `severity`, `group_id`, `augmented`, and `tags` are used for analysis and auditing, **never as prediction inputs**.
@@ -176,6 +178,8 @@ Main script chain: `explore_dataset.py` → `data_audit.py` / `review_near_dupli
 - [ ] Repeat fresh installation and UI check on the **exact extracted GitHub candidate**.
 - [ ] Resolve upstream-data terms before external sharing/publication; see [`DATA_PROVENANCE_AND_SHARING.md`](DATA_PROVENANCE_AND_SHARING.md).
 - [x] Add a demonstration recording link: [YouTube video](https://youtu.be/gs1yuBOSHNE) (assessor playback/access still to be verified).
-- [ ] Publish the approved repository, grant assessor access and save the exact full Git commit hash.
+- [x] GitHub repository is public: https://github.com/ItzhakBista/PromptShield .
+- [ ] Submit the final full Git commit SHA and verify that the course assessor can open the repository and YouTube demonstration.
+- [ ] Confirm the redistribution terms of third-party records. The repository is public, but source-specific permission has not been independently established; see [`THIRD_PARTY_DATA_NOTICES.md`](THIRD_PARTY_DATA_NOTICES.md).
 
 See [`GITHUB_SUBMISSION_STEPS.md`](GITHUB_SUBMISSION_STEPS.md) for detailed instructions and run `git_preflight.py` before committing.
