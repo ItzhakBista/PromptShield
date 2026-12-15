@@ -1,7 +1,7 @@
 # Third-party dataset notices — verification in progress
 
-> **Status: NOT CLEARED for public redistribution as of 2026-12-15.**
-> This file supplies source attribution and research references; it is not a license grant, proof of permission, or legal opinion. The GitHub repository is intentionally private pending source-specific clearance.
+> **Status: public repository; source-specific redistribution rights have NOT been independently verified as of 2026-12-15.**
+> This file supplies source attribution and research references; it is not a license grant, proof of permission, or legal opinion. The project owner made the GitHub repository public on 2026-12-15. This action does not itself establish rights to redistribute the included third-party texts.
 
 ## Primary curated dataset
 
@@ -38,7 +38,7 @@ Potential redistribution surfaces in this repository include:
 
 ## Publication decision
 
-**Do not make this repository public until the source-identification and permission questions above are resolved.** A private course submission, if necessary, must also comply with any actual access/use restrictions; private visibility alone does not grant redistribution rights.
+**The repository has been made public by its owner. Outstanding source-identification and permission questions above remain unresolved in this review; public availability is not proof of redistribution rights.** A private course submission, if necessary, must also comply with any actual access/use restrictions; private visibility alone does not grant redistribution rights.
 
 For ODC-BY-covered material, attribution/license URI and original notices must accompany publicly conveyed databases or derived databases; see https://opendatacommons.org/licenses/by/1-0/ . For MIT-covered material, retain applicable license and copyright notices; see https://opensource.org/license/mit . For CC BY 4.0-covered material, provide credit, a license link and an indication of changes, as applicable.
 
