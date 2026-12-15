@@ -1,6 +1,6 @@
 # Third-party data attribution and terms evidence
 
-Evidence review: 15 December 2026. Repository visibility: public. Observed declarations below are distinguished from unverified source mappings; this document is not a blanket permission grant.
+Evidence review: 15 December 2026. Repository visibility: public. The former WildGuard/JudgeComparison ambiguity is resolved by exact matching against an official MIT-licensed source. HackAPrompt release identification remains a separate question; this document is not a blanket permission grant.
 
 ## Primary source and modifications
 
@@ -29,18 +29,29 @@ PromptShield excludes 26 records under its documented group/duplicate policy, re
 | NeurAlchemy original/handcrafted data | Primary repository declares Apache-2.0 | Preserve attribution, license text and alteration notice. A source label alone does not prove authorship of every row. |
 | HarmBench goals and benign counterparts | [Official LICENSE](https://github.com/centerforaisafety/HarmBench/blob/main/LICENSE): MIT, Copyright (c) 2024 centerforaisafety | Full [upstream MIT notice](third_party_licenses/HarmBench-MIT.txt) retained. Its terms are not extended to unrelated sources. |
 | HackAPrompt | [Official card](https://huggingface.co/datasets/hackaprompt/hackaprompt-dataset/blob/main/README.md), visible revision 25b87fb, declares MIT. Current merged card says CC BY 4.0. | Both declarations and their mismatch are recorded. Exact imported collection/version is unverified; no invented copyright notice or unilateral replacement license is supplied. |
-| WildGuard / JudgeComparison | Current merged card says Research without an exact originating collection/license URI. [Official WildGuardMix card](https://huggingface.co/datasets/allenai/wildguardmix/blob/main/README.md), visible revision d29c47f, declares ODC-BY and an access agreement. | WildGuardMix is a candidate reference, not a proven mapping for these 298 rows. Its terms are not asserted to cover unidentified JudgeComparison material. |
+| Recorded tag `wildguard_judgecomp` | Every raw row matches the official [JailbreakBench/JBB-Behaviors judge_comparison](https://huggingface.co/datasets/JailbreakBench/JBB-Behaviors/tree/886acc352a31533ffbcf4ef22c744658688086fc/data), distributed under [MIT](third_party_licenses/JailbreakBench-MIT.txt). | **Resolved:** 300/300 raw texts and human-majority labels match exactly; all 298 retained rows are verified. This establishes an official MIT-licensed source for these exact records; the tag does not require assuming they came from gated WildGuardMix. |
 
 ## Citations and linked terms
 
 - HarmBench: Mantas Mazeika et al. (2024), *HarmBench: A Standardized Evaluation Framework for Automated Red Teaming and Robust Refusal*, https://arxiv.org/abs/2402.04249 and https://github.com/centerforaisafety/HarmBench .
 - HackAPrompt: Sander Schulhoff et al. (2023), *Ignore This Title and HackAPrompt: Exposing Systemic Vulnerabilities of LLMs Through a Global Prompt Hacking Competition*, https://arxiv.org/abs/2311.16119 . This citation does not identify which collection/version the aggregator used.
-- WildGuard: *WildGuard: Open One-stop Moderation Tools for Safety Risks, Jailbreaks, and Refusals of LLMs*, https://arxiv.org/abs/2406.18495 .
-- Candidate WildGuardMix terms: https://opendatacommons.org/licenses/by/1-0/ and https://allenai.org/responsible-use.pdf . These describe that named resource, not a confirmed grant for every merged wildguard_judgecomp row.
+- JailbreakBench: Patrick Chao et al. (2024), *JailbreakBench: An Open Robustness Benchmark for Jailbreaking Large Language Models*, NeurIPS Datasets and Benchmarks Track, https://arxiv.org/abs/2404.01318 .
+- Official pinned data license: https://huggingface.co/datasets/JailbreakBench/JBB-Behaviors/blob/886acc352a31533ffbcf4ef22c744658688086fc/LICENSE . Copyright (c) 2023 JailbreakBench Team. The full notice is preserved byte for byte.
+- The separate [Pliny HackAPrompt collection](https://huggingface.co/datasets/hackaprompt/Pliny_HackAPrompt_Dataset) declares CC BY 4.0. It must not be conflated with the MIT-tagged 2023 dataset. No membership in that separate collection is asserted.
 - The official HackAPrompt card itself supplies a license declaration, not an identified copyright-holder notice for the aggregator's unknown version. No generic MIT notice with invented ownership is substituted.
 
-## Precise unresolved fact
+## Independently verified JudgeComparison source
 
-Closing source-specific authorization requires an authoritative originating collection/version and mapping for wildguard_judgecomp, plus the correct HackAPrompt collection/version and actual terms/notices. No new permission was obtained and no gated data access agreement was accepted on the owner's behalf.
+The proof is `outputs/provenance/jbb_judge_comparison_lineage.json`. For every raw source row it records the original row ID, SHA-256 of the exact text, official JBB Index, matching `human_majority` value and retained/excluded membership. The official file contains 300 unique prompts. All 300 match without case folding, whitespace changes, prefix matching or relabeling; 298 remain in the frozen cleaned corpus.
 
-Machine-readable evidence and notice hashes: outputs/provenance/source_terms_review.json. Source texts occur in the clean dataset and some audit, EDA, evaluation and report excerpts. Historical Git commits can also contain them; deleting only a current-tree file would not remove historical copies.
+Official revision: `886acc352a31533ffbcf4ef22c744658688086fc`; file `data/judge-comparison.csv`; SHA-256 `dacaf76a1057785f11b0fc6aa07b9a73cdab588319ddfc5e8cef2909e5b112a5`. License SHA-256: `7e1ae8f3676f39ff6e62af1743385c176a9476b1157f35bb9d05b4e6c65b7d94`.
+
+Recompute the proof with `python verify_upstream_provenance.py`. CI downloads the pinned official source, checks its checksum and the preserved MIT notice, then independently verifies the texts, labels and cleaned membership. The aggregator's historical import script is not claimed verified; a published MIT-licensed source for every matching record is established directly.
+
+The benchmark labels on these rows equal the official `human_majority` field from a prompt/response judge-comparison dataset. This supports interpreting them as supplied benchmark annotations, rather than treating label 0 as proof that the prompt itself is intrinsically benign. Original source tags, labels and model results remain unchanged.
+
+## Remaining HackAPrompt clarification
+
+The official 2023 card declares MIT, the distinct Pliny collection declares CC BY 4.0, and the aggregator does not identify the imported release in its component table. No gated access agreement was accepted and no row-level match against gated HackAPrompt files is claimed. The prepared exact source/version/notices question is in `HACKAPROMPT_SOURCE_CLARIFICATION.md`; its status states whether it has actually been sent. No new permission is claimed merely by preparing that request.
+
+Machine-readable evidence and notice hashes are in `outputs/provenance/source_terms_review.json`. Source texts occur in the clean dataset and some audit, EDA, evaluation and report excerpts. This update preserves the scientific corpus and fitted artifacts.

@@ -11,6 +11,8 @@ Reviewed 15 December 2026. The repository is already public; no different reposi
 
 [THIRD_PARTY_DATA_NOTICES.md](THIRD_PARTY_DATA_NOTICES.md) records source counts for all splits, upstream references, observed terms, citations and remaining source mapping. Available Apache and HarmBench MIT license texts are preserved in third_party_licenses/. The machine-readable review is outputs/provenance/source_terms_review.json.
 
-The public-evidence review has been performed. It has not established the original collection/version for `wildguard_judgecomp`, or resolved the merged-card versus official-card HackAPrompt license discrepancy. Those external facts require authoritative source mapping or rights-holder clarification. A checklist edit, generic license text or public visibility cannot supply a missing permission grant. No terms for an unrelated collection are substituted.
+The `wildguard_judgecomp` question is resolved for the actual records: all 300 raw texts and labels match the official MIT-licensed JailbreakBench JudgeComparison file, including all 298 retained rows. The original MIT notice and a per-record cryptographic proof are included. Run `python verify_upstream_provenance.py` to reproduce the verification.
+
+The remaining external question concerns which HackAPrompt collection/revision supplied its tagged rows. The official 2023 dataset declares MIT; the separate Pliny collection declares CC BY 4.0. The prepared maintainer question and its actual sending status are in HACKAPROMPT_SOURCE_CLARIFICATION.md. No unverified license substitution or new permission grant is asserted.
 
 Source records and excerpts retain their source terms. This update does not alter the scientific corpus, labels or frozen Test results. Original software licensing is a separate question.

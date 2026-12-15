@@ -14,6 +14,8 @@ REQUIRED = [
     'test_analyze_prompt_interactions.py', 'THIRD_PARTY_DATA_NOTICES.md',
     'third_party_licenses/Apache-2.0.txt', 'third_party_licenses/HarmBench-MIT.txt',
     'outputs/provenance/source_terms_review.json',
+    'outputs/provenance/jbb_judge_comparison_lineage.json',
+    'third_party_licenses/JailbreakBench-MIT.txt', 'verify_upstream_provenance.py',
     'outputs/reproducibility/full_source_rebuild.json',
     'demo/PromptShield_demo_final.mp4',
     'data/cleaned_dataset/dataset_dict.json',
@@ -64,8 +66,8 @@ def main() -> int:
         warnings.append('Demo recording/link not yet present. Required for final submission.')
     try:
         review=json.loads((ROOT/'outputs/provenance/source_terms_review.json').read_text('utf-8'))
-        if review.get('independent_blanket_redistribution_permission_established') is not True:
-            warnings.append('Source-terms evidence is documented; exact wildguard_judgecomp and HackAPrompt source mapping remains unresolved (THIRD_PARTY_DATA_NOTICES.md).')
+        for question in review.get('unresolved', []):
+            warnings.append(f'Documented source clarification pending: {question} (THIRD_PARTY_DATA_NOTICES.md).')
     except (OSError, ValueError) as exc:
         errors.append(f'Could not read source-terms review evidence: {exc}')
     print(f'Checked {len(all_files)} non-local files in {ROOT}')

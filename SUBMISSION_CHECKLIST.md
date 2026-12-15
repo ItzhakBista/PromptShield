@@ -13,7 +13,8 @@
 
 ## External facts still requiring action
 
-- [ ] Establish the exact original collection/version and applicable terms for `wildguard_judgecomp`, and resolve the HackAPrompt collection/version mismatch. Evidence is in THIRD_PARTY_DATA_NOTICES.md; no permission is claimed merely because the repository is public.
+- [x] Official JudgeComparison source identified: all 300 raw records and all 298 retained records match exact text and human-majority labels; upstream MIT notice and reproducible proof included.
+- [ ] Confirm the exact HackAPrompt collection/revision and applicable notices with the maintainer. The prepared request and actual sending status are in HACKAPROMPT_SOURCE_CLARIFICATION.md.
 - [ ] Submit the final repository URL, full final SHA and recording link through the course system. Get the SHA with `git rev-parse HEAD` after the last commit.
 
 The earlier YouTube upload remains a reference; the repository MP4 is the complete final demonstration. Linux/Python 3.13 execution is evidenced. No new Windows execution is claimed without running it.

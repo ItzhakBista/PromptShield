@@ -53,6 +53,9 @@ jobs:
       - name: Rebuild from pinned upstream source in an empty workspace
         run: python reproduce_project.py --output-dir "$RUNNER_TEMP/PromptShield-rebuilt"
 
+      - name: Independently verify official JudgeComparison provenance and MIT notice
+        run: python verify_upstream_provenance.py --raw-dir "$RUNNER_TEMP/PromptShield-rebuilt/data/raw_source"
+
       - name: Preserve source-rebuild receipt and stage logs
         if: always()
         uses: actions/upload-artifact@v4

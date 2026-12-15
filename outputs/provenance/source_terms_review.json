@@ -6,7 +6,7 @@
     "card_sha256": "6039310dd9e29be643c185c0a3234b6a0180b53f902ada0a9a5243b7721e1557",
     "declared_license": "apache-2.0"
   },
-  "review_status": "documented_with_unresolved_source_mapping",
+  "review_status": "judge_comparison_resolved_hackaprompt_clarification_prepared",
   "independent_blanket_redistribution_permission_established": false,
   "source_counts": {
     "train": {
@@ -39,24 +39,51 @@
       "public_card_url": "https://huggingface.co/datasets/hackaprompt/hackaprompt-dataset/blob/main/README.md",
       "visible_card_revision_prefix": "25b87fb",
       "declared_license": "mit",
-      "evidence_access": "Public rendered card inspected; no gated dataset downloaded"
+      "evidence_access": "Public rendered card inspected; no gated dataset downloaded",
+      "observed_card_commit": "25b87fbedfb86840abaf8cd09af7a029208a971a",
+      "pinned_card_url": "https://huggingface.co/datasets/hackaprompt/hackaprompt-dataset/blob/25b87fbedfb86840abaf8cd09af7a029208a971a/README.md",
+      "retrieval_scope": "Public rendered main card declared MIT and linked this file commit; historical imported data revision remains unverified."
     },
     "allenai/wildguardmix": {
       "public_card_url": "https://huggingface.co/datasets/allenai/wildguardmix/blob/main/README.md",
       "visible_card_revision_prefix": "d29c47f",
       "declared_license": "odc-by",
       "access_terms": "AI2 Responsible Use Guidelines acceptance required for that named dataset",
-      "evidence_access": "Public rendered card inspected; no agreement accepted or gated data downloaded"
+      "evidence_access": "Public rendered card inspected; no agreement accepted or gated data downloaded",
+      "relevance": "Earlier candidate only; not asserted as the source of these records. Exact official JailbreakBench matches now resolve their available MIT source."
     }
   },
   "preserved_notices": {
     "third_party_licenses/Apache-2.0.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
-    "third_party_licenses/HarmBench-MIT.txt": "fe29c68dd1216e81e98a6069165e1c720757b23bbcaa6c0cb8f9a957bdaaca80"
+    "third_party_licenses/HarmBench-MIT.txt": "fe29c68dd1216e81e98a6069165e1c720757b23bbcaa6c0cb8f9a957bdaaca80",
+    "third_party_licenses/JailbreakBench-MIT.txt": "7e1ae8f3676f39ff6e62af1743385c176a9476b1157f35bb9d05b4e6c65b7d94"
   },
   "unresolved": [
-    "Exact originating collection, version and rights for wildguard_judgecomp",
-    "Exact HackAPrompt collection/version explaining the primary-card CC BY 4.0 versus official-card MIT discrepancy"
+    "Exact HackAPrompt collection/revision and applicable notices; official 2023 MIT versus aggregator CC BY 4.0 attribution"
   ],
   "raw_source_download_requires_no_acceptance_of_new_third_party_account_terms": true,
-  "primary_card_version_note": "Pinned README declares Apache-2.0, older descriptive totals and original-source terms; the component table is from the mutable current card, not the pinned README."
+  "primary_card_version_note": "Pinned README declares Apache-2.0, older descriptive totals and original-source terms; the component table is from the mutable current card, not the pinned README.",
+  "resolved_sources": {
+    "wildguard_judgecomp": {
+      "status": "verified_official_MIT_copy_of_all_records",
+      "official_repository": "JailbreakBench/JBB-Behaviors",
+      "revision": "886acc352a31533ffbcf4ef22c744658688086fc",
+      "configuration": "judge_comparison",
+      "file": "data/judge-comparison.csv",
+      "file_sha256": "dacaf76a1057785f11b0fc6aa07b9a73cdab588319ddfc5e8cef2909e5b112a5",
+      "raw_exact_text_and_label_matches": 300,
+      "retained_exact_text_and_label_matches": 298,
+      "license": "MIT",
+      "copyright": "Copyright (c) 2023 JailbreakBench Team",
+      "proof": "outputs/provenance/jbb_judge_comparison_lineage.json",
+      "verifier": "verify_upstream_provenance.py",
+      "historical_import_script_verified": false
+    }
+  },
+  "source_clarification_request": {
+    "status": "draft_awaiting_explicit_user_authorization",
+    "draft": "HACKAPROMPT_SOURCE_CLARIFICATION.md",
+    "proposed_recipient_repository": "m4vic/promptshields",
+    "issue_url": null
+  }
 }

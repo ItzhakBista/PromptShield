@@ -145,3 +145,12 @@ The project used AI assistance extensively, but the key scientific choices were 
 - **Verification:** The submitted suite passes 87 tests, including 14 new UI/guard regressions. The source runner retains actual stage commands, logs, checksums and its comparison receipt. The CSV supplement records an actual browser download and verifies its bytes against the frozen metrics file.
 - **Evidence:** source_dataset.py, reproduce_project.py, REPRODUCTION.md, test_analyze_prompt_interactions.py, test_reproduction_guards.py, outputs/reproducibility/, outputs/provenance/, third_party_licenses/, demo/, and the commit-specific CI logs.
 - **Chronology:** These are later submission corrections; they do not change the original scientific choices or make the earlier supplementary bigram experiment pre-Test.
+
+
+## Interaction 15 — Independent source identification (15 December 2026)
+
+- **Request:** Resolve the remaining source and redistribution evidence questions.
+- **Finding:** The earlier use of WildGuardMix as a candidate was unnecessary for the actual rows. All 300 raw records tagged wildguard_judgecomp match exact prompts and human_majority labels in the official JailbreakBench/JBB-Behaviors judge_comparison CSV; 298 remain after the existing audit.
+- **Implementation:** Preserve the exact MIT notice, pin the official source revision/checksum, commit per-record hashes/indices, add a standalone recomputation check and CI step, and test rejection of changed text/labels or ambiguous prompts. No scientific record or model is rewritten.
+- **Remaining boundary:** The original HackAPrompt 2023 card says MIT and the separate Pliny dataset says CC BY 4.0; the aggregator's exact imported release is unverified. A concrete maintainer request is prepared; its document records actual sending status. A request draft is not evidence of an obtained permission or response.
+- **Evidence:** verify_upstream_provenance.py, test_upstream_provenance.py, outputs/provenance/jbb_judge_comparison_lineage.json, third_party_licenses/JailbreakBench-MIT.txt and THIRD_PARTY_DATA_NOTICES.md.
