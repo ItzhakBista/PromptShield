@@ -7,8 +7,9 @@
 - [x] `ai_log.md` and exact pinned dependency lock included
 - [x] `.venv` and stale mutation cache excluded from this candidate
 - [ ] Review source-subset redistribution/use terms (see `DATA_PROVENANCE_AND_SHARING.md`)
+- [x] Owner-reported Windows test run: 73/73 pytest PASS, 7/7 integrity PASS and config PASS (local working directory; not a documented clean install of a fresh clone).
 - [ ] Rerun on this exact extracted copy: pytest, integrity, config, four pages and clean install
-- [ ] Add required ~3-minute demo video or working link and update README
+- [x] Demo link added to README: https://youtu.be/gs1yuBOSHNE (3:23; assessor playback/access still to be verified)
 - [ ] Submit GitHub URL and exact commit SHA; verify assessor access
 
 An independently assessed 100/100 implementation score is **not** a substitute for completing submission requirements.
