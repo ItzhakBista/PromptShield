@@ -3,6 +3,8 @@
 **Foundations of Data Science — Classical Final Project**  
 **Task:** Classify prompt-injection-style messages from text and explain the behavior of five classical machine-learning approaches in a four-page Streamlit dashboard.
 
+**Video demonstration:** [Watch the PromptShield demo on YouTube (3:23)](https://youtu.be/gs1yuBOSHNE). The recording demonstrates Test-message analysis with a separate label reveal, frozen-model comparison, an error example, and CSV export. Confirm that the video's YouTube visibility allows the course assessor to watch it without signing in.
+
 > **Verification status (29 November 2026):** The final independent review of `PromptShield(3).zip` reported **73 pytest tests passing**, **7/7 integrity groups**, config PASS, **4/4 Streamlit AppTest pages** and a full isolated two-workspace Train/Validation/Test-independence replay PASS under Linux / Python 3.13.5. The project owner also confirmed successful local tests. The most recent separately documented Windows clean-copy test in the supplied records predates the final changes; rerun it on this exact packaged copy before making a new Windows clean-install claim.
 
 ## 1. Purpose and boundaries
@@ -156,7 +158,7 @@ Main script chain: `explore_dataset.py` → `data_audit.py` / `review_near_dupli
 | `verify_training_selection_boundary.py` | Separate temporary two-run full training and selection Test-independence verifier |
 | `ai_log.md` | AI design/coding/verification log, including corrected proposals |
 | `report.pdf` | Corrected 16-page academic report, included at repository root |
-| Demo recording or link | About 3 minutes; still required before final submission |
+| [Demo recording on YouTube](https://youtu.be/gs1yuBOSHNE) | About 3 minutes (3:23); linked for submission; assessor access should be checked |
 
 ### Limitations and responsible interpretation
 
@@ -173,7 +175,7 @@ Main script chain: `explore_dataset.py` → `data_audit.py` / `review_near_dupli
 - [x] Latest independent review: 73 tests, 7 integrity groups, config, 4 AppTest pages, training/Test-independence replay PASS.
 - [ ] Repeat fresh installation and UI check on the **exact extracted GitHub candidate**.
 - [ ] Resolve upstream-data terms before external sharing/publication; see [`DATA_PROVENANCE_AND_SHARING.md`](DATA_PROVENANCE_AND_SHARING.md).
-- [ ] Add a three-minute demonstration recording or link and verify it plays.
+- [x] Add a demonstration recording link: [YouTube video](https://youtu.be/gs1yuBOSHNE) (assessor playback/access still to be verified).
 - [ ] Publish the approved repository, grant assessor access and save the exact full Git commit hash.
 
 See [`GITHUB_SUBMISSION_STEPS.md`](GITHUB_SUBMISSION_STEPS.md) for detailed instructions and run `git_preflight.py` before committing.
