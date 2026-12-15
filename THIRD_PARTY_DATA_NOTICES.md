@@ -50,8 +50,10 @@ Recompute the proof with `python verify_upstream_provenance.py`. CI downloads th
 
 The benchmark labels on these rows equal the official `human_majority` field from a prompt/response judge-comparison dataset. This supports interpreting them as supplied benchmark annotations, rather than treating label 0 as proof that the prompt itself is intrinsically benign. Original source tags, labels and model results remain unchanged.
 
-## Remaining HackAPrompt clarification
+## Documented HackAPrompt source-version limitation
 
-The official 2023 card declares MIT, the distinct Pliny collection declares CC BY 4.0, and the aggregator does not identify the imported release in its component table. No gated access agreement was accepted and no row-level match against gated HackAPrompt files is claimed. The prepared exact source/version/notices question is in `HACKAPROMPT_SOURCE_CLARIFICATION.md`; its status states whether it has actually been sent. No new permission is claimed merely by preparing that request.
+The official 2023 card declares MIT, the distinct Pliny collection declares CC BY 4.0, and the aggregator does not identify the imported release in its component table. No gated access agreement was accepted and no row-level match against gated HackAPrompt files is claimed. The available source declarations, citations and the unidentified historical release are documented as the limits of this review.
+
+Maintainer correspondence is optional: the assignment asks for source attribution and checking upstream terms, not a personal reply or an Issue. The owner elected not to send an inquiry. No inquiry was sent, no reply or new permission was obtained, and no correspondence is pending. This decision does not turn the unidentified release into a verified fact or establish a blanket redistribution grant.
 
 Machine-readable evidence and notice hashes are in `outputs/provenance/source_terms_review.json`. Source texts occur in the clean dataset and some audit, EDA, evaluation and report excerpts. This update preserves the scientific corpus and fitted artifacts.

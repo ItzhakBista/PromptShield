@@ -14,7 +14,9 @@
 ## External facts still requiring action
 
 - [x] Official JudgeComparison source identified: all 300 raw records and all 298 retained records match exact text and human-majority labels; upstream MIT notice and reproducible proof included.
-- [ ] Confirm the exact HackAPrompt collection/revision and applicable notices with the maintainer. The prepared request and actual sending status are in HACKAPROMPT_SOURCE_CLARIFICATION.md.
+- [x] Available HackAPrompt source/license declarations and the unidentified historical release are documented in THIRD_PARTY_DATA_NOTICES.md. Optional maintainer correspondence was declined by the owner; none was sent or is pending.
 - [ ] Submit the final repository URL, full final SHA and recording link through the course system. Get the SHA with `git rev-parse HEAD` after the last commit.
 
 The earlier YouTube upload remains a reference; the repository MP4 is the complete final demonstration. Linux/Python 3.13 execution is evidenced. No new Windows execution is claimed without running it.
+
+The checked source-review item records the evidence review and its stated limits. It does not claim the unidentified HackAPrompt release has been verified or that a new permission grant was obtained.

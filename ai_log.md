@@ -152,5 +152,12 @@ The project used AI assistance extensively, but the key scientific choices were 
 - **Request:** Resolve the remaining source and redistribution evidence questions.
 - **Finding:** The earlier use of WildGuardMix as a candidate was unnecessary for the actual rows. All 300 raw records tagged wildguard_judgecomp match exact prompts and human_majority labels in the official JailbreakBench/JBB-Behaviors judge_comparison CSV; 298 remain after the existing audit.
 - **Implementation:** Preserve the exact MIT notice, pin the official source revision/checksum, commit per-record hashes/indices, add a standalone recomputation check and CI step, and test rejection of changed text/labels or ambiguous prompts. No scientific record or model is rewritten.
-- **Remaining boundary:** The original HackAPrompt 2023 card says MIT and the separate Pliny dataset says CC BY 4.0; the aggregator's exact imported release is unverified. A concrete maintainer request is prepared; its document records actual sending status. A request draft is not evidence of an obtained permission or response.
+- **Remaining boundary:** The original HackAPrompt 2023 card says MIT and the separate Pliny dataset says CC BY 4.0; the aggregator's exact imported release is unverified. A concrete maintainer request was prepared but not sent. The owner subsequently declined optional correspondence (Interaction 16). No permission or response was obtained.
 - **Evidence:** verify_upstream_provenance.py, test_upstream_provenance.py, outputs/provenance/jbb_judge_comparison_lineage.json, third_party_licenses/JailbreakBench-MIT.txt and THIRD_PARTY_DATA_NOTICES.md.
+
+
+## Interaction 16 — Owner declined optional maintainer correspondence
+
+- **Decision:** After checking that the assignment does not explicitly require contacting a maintainer, the owner chose not to send the proposed inquiry.
+- **Action:** No third-party message or Issue was sent. Removed the unused draft and pending-approval wording; the source review records the available evidence and the unverified historical HackAPrompt release as a documented limitation.
+- **Boundary:** The decision does not establish an unknown source revision or a new redistribution permission. The verified JudgeComparison mapping, original MIT notice, all frozen data/models and scientific benchmark results remain unchanged.

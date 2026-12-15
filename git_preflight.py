@@ -67,7 +67,7 @@ def main() -> int:
     try:
         review=json.loads((ROOT/'outputs/provenance/source_terms_review.json').read_text('utf-8'))
         for question in review.get('unresolved', []):
-            warnings.append(f'Documented source clarification pending: {question} (THIRD_PARTY_DATA_NOTICES.md).')
+            warnings.append(f'Documented source-version limitation: {question} (THIRD_PARTY_DATA_NOTICES.md).')
     except (OSError, ValueError) as exc:
         errors.append(f'Could not read source-terms review evidence: {exc}')
     print(f'Checked {len(all_files)} non-local files in {ROOT}')

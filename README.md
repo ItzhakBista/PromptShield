@@ -10,7 +10,7 @@
 
 **Verification (15 December 2026):** **91 pytest tests PASS**, **7/7 integrity groups PASS**, frozen configuration PASS and all four Streamlit pages PASS under Linux / Python 3.13.5. The suite now includes real Analyze/Reveal/reset interactions. [Full source reconstruction](REPRODUCTION.md) independently downloads the pinned data, audits, trains, selects, evaluates and compares against the submission in a new directory. Its [execution receipt](outputs/reproducibility/full_source_rebuild.json) reports the exact comparison scope and fresh-fit SVM numerical variation.
 
-**Public repository:** https://github.com/ItzhakBista/PromptShield . [GitHub Actions](https://github.com/ItzhakBista/PromptShield/actions/workflows/verification.yml) verifies each tested commit, including a fresh dependency installation and the full source rebuild. [Source notices](THIRD_PARTY_DATA_NOTICES.md) record the completed evidence review and the verified JailbreakBench mapping and remaining HackAPrompt release question; no blanket redistribution permission is claimed.
+**Public repository:** https://github.com/ItzhakBista/PromptShield . [GitHub Actions](https://github.com/ItzhakBista/PromptShield/actions/workflows/verification.yml) verifies each tested commit, including a fresh dependency installation and the full source rebuild. [Source notices](THIRD_PARTY_DATA_NOTICES.md) record the completed evidence review and the verified JailbreakBench mapping and documented HackAPrompt source-version limitation; no blanket redistribution permission is claimed.
 
 ## 1. Purpose and boundaries
 
@@ -31,7 +31,7 @@ The dashboard loads **saved frozen pipelines and reports**. It does not call `.f
 - **Configuration:** `core`
 - **Pinned revision:** [`d7aaffe490e8704feba3c0444f5826a9ed1d3552`](https://huggingface.co/datasets/neuralchemy/Prompt-injection-dataset/commit/d7aaffe490e8704feba3c0444f5826a9ed1d3552)
 - **Fields:** `text`, `label`, `category`, `source`, `severity`, `group_id`, `augmented`, `tags`.
-- **Source terms:** the pinned card declares Apache-2.0 while retaining applicable original-source terms. [Third-party notices](THIRD_PARTY_DATA_NOTICES.md) document upstream evidence, available license texts, full split inventories and the remaining HackAPrompt release question. All records tagged `wildguard_judgecomp` now have a byte-exact, label-consistent mapping to the official MIT-licensed JailbreakBench JudgeComparison source; see `verify_upstream_provenance.py`.
+- **Source terms:** the pinned card declares Apache-2.0 while retaining applicable original-source terms. [Third-party notices](THIRD_PARTY_DATA_NOTICES.md) document upstream evidence, available license texts, full split inventories and the documented HackAPrompt source-version limitation. All records tagged `wildguard_judgecomp` now have a byte-exact, label-consistent mapping to the official MIT-licensed JailbreakBench JudgeComparison source; see `verify_upstream_provenance.py`.
 - **Upstream source identifiers visible in the benchmark:** `neuralchemy_v1`, `hackaprompt`, `harmbench`, `harmbench_benign`, and `wildguard_judgecomp`, among others. These are values from the benchmark's `source` metadata, not independent license grants.
 
 Pinned upstream retrieval, before this project's audit/cleaning:
@@ -173,4 +173,4 @@ Use the included frozen artifacts for normal dashboard operation. For a complete
 
 ## 7. Final submission
 
-See [SUBMISSION_CHECKLIST.md](SUBMISSION_CHECKLIST.md) and [GITHUB_SUBMISSION_STEPS.md](GITHUB_SUBMISSION_STEPS.md). Submit the public repository URL, the **full final 40-character SHA** obtained with `git rev-parse HEAD` after the last commit, and the [final recording](demo/PromptShield_demo_final.mp4). Use the new SHA after applying changes, not the historical review SHA. The remaining HackAPrompt source/version question and prepared clarification request are stated explicitly in [THIRD_PARTY_DATA_NOTICES.md](THIRD_PARTY_DATA_NOTICES.md).
+See [SUBMISSION_CHECKLIST.md](SUBMISSION_CHECKLIST.md) and [GITHUB_SUBMISSION_STEPS.md](GITHUB_SUBMISSION_STEPS.md). Submit the public repository URL, the **full final 40-character SHA** obtained with `git rev-parse HEAD` after the last commit, and the [final recording](demo/PromptShield_demo_final.mp4). Use the new SHA after applying changes, not the historical review SHA. The HackAPrompt source-version limitation and the scope of the completed evidence review are stated explicitly in [THIRD_PARTY_DATA_NOTICES.md](THIRD_PARTY_DATA_NOTICES.md).

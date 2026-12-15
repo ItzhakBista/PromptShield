@@ -33,7 +33,7 @@ The suite includes actual Analyze -> Reveal -> changed-input/model/source AppTes
 - [demo/PromptShield_demo_final.mp4](demo/PromptShield_demo_final.mp4): complete final recording, including an actual CSV download and a preview of the downloaded file.
 - Earlier YouTube version: https://youtu.be/gs1yuBOSHNE . The repository MP4 is the complete final recording to assess.
 - Frozen models, cleaned data, selection manifest and scientific results are included.
-- [THIRD_PARTY_DATA_NOTICES.md](THIRD_PARTY_DATA_NOTICES.md): source evidence, attribution, available license texts and unresolved source mapping. Documentation is not an invented permission grant.
+- [THIRD_PARTY_DATA_NOTICES.md](THIRD_PARTY_DATA_NOTICES.md): source evidence, attribution, available license texts and documented source-version limits. Documentation is not an invented permission grant.
 - [GitHub Actions](https://github.com/ItzhakBista/PromptShield/actions): execution evidence for the tested commit.
 
 ## Supply the exact final commit

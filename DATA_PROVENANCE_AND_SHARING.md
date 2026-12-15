@@ -13,6 +13,6 @@ Reviewed 15 December 2026. The repository is already public; no different reposi
 
 The `wildguard_judgecomp` question is resolved for the actual records: all 300 raw texts and labels match the official MIT-licensed JailbreakBench JudgeComparison file, including all 298 retained rows. The original MIT notice and a per-record cryptographic proof are included. Run `python verify_upstream_provenance.py` to reproduce the verification.
 
-The remaining external question concerns which HackAPrompt collection/revision supplied its tagged rows. The official 2023 dataset declares MIT; the separate Pliny collection declares CC BY 4.0. The prepared maintainer question and its actual sending status are in HACKAPROMPT_SOURCE_CLARIFICATION.md. No unverified license substitution or new permission grant is asserted.
+The exact historical HackAPrompt collection/revision remains unverified. The official 2023 dataset declares MIT; the separate Pliny collection declares CC BY 4.0. These available declarations and the source-version limitation are documented. The owner elected to skip optional maintainer correspondence; no inquiry was sent and none is pending. Correspondence is not a stated course requirement. No unverified license substitution or new permission grant is asserted.
 
 Source records and excerpts retain their source terms. This update does not alter the scientific corpus, labels or frozen Test results. Original software licensing is a separate question.

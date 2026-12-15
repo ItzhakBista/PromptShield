@@ -6,7 +6,7 @@
     "card_sha256": "6039310dd9e29be643c185c0a3234b6a0180b53f902ada0a9a5243b7721e1557",
     "declared_license": "apache-2.0"
   },
-  "review_status": "judge_comparison_resolved_hackaprompt_clarification_prepared",
+  "review_status": "completed_with_documented_hackaprompt_source_version_limit",
   "independent_blanket_redistribution_permission_established": false,
   "source_counts": {
     "train": {
@@ -81,9 +81,9 @@
     }
   },
   "source_clarification_request": {
-    "status": "draft_awaiting_explicit_user_authorization",
-    "draft": "HACKAPROMPT_SOURCE_CLARIFICATION.md",
-    "proposed_recipient_repository": "m4vic/promptshields",
-    "issue_url": null
+    "status": "not_sent_owner_declined_optional_correspondence",
+    "request_sent": false,
+    "issue_url": null,
+    "course_requires_maintainer_correspondence": false
   }
 }
