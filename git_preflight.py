@@ -53,7 +53,7 @@ def main() -> int:
     except (OSError, ValueError, KeyError) as e:
         errors.append(f'Could not validate frozen model manifest: {e}')
     readme = (ROOT/'README.md').read_text(encoding='utf-8') if (ROOT/'README.md').is_file() else ''
-    youtube_link = re.search(r'https?://(?:www\\.)?(?:youtu\\.be/|youtube\\.com/watch\\?v=)[A-Za-z0-9_-]+', readme)
+    youtube_link = re.search(r'https?://(?:www\.)?(?:youtu\.be/|youtube\.com/watch\?v=)[A-Za-z0-9_-]+', readme)
     if not ((ROOT/'demo.mp4').exists() or (ROOT/'DEMO_VIDEO_URL.txt').exists() or youtube_link):
         warnings.append('Demo recording/link not yet present. Required for final submission.')
     warnings.append('Dataset redistribution rights still require explicit review (see DATA_PROVENANCE_AND_SHARING.md).')
