@@ -26,7 +26,7 @@ The dashboard loads **saved frozen pipelines and reports**. It does not call `.f
 - **Configuration:** `core`
 - **Pinned revision:** [`d7aaffe490e8704feba3c0444f5826a9ed1d3552`](https://huggingface.co/datasets/neuralchemy/Prompt-injection-dataset/commit/d7aaffe490e8704feba3c0444f5826a9ed1d3552)
 - **Fields:** `text`, `label`, `category`, `source`, `severity`, `group_id`, `augmented`, `tags`.
-- **Dataset card licensing:** the source dataset card identifies an Apache-2.0 repository-level license. The collection incorporates source material from multiple origins; review their original licenses/usage terms before redistributing upstream text.
+- **Dataset card licensing:** the source dataset card identifies an Apache-2.0 repository-level license, but source-specific redistribution is **not yet cleared**. Review [Third-party data notices](THIRD_PARTY_DATA_NOTICES.md) and [Data provenance and sharing](DATA_PROVENANCE_AND_SHARING.md) before making the repository public or sharing the raw records. The unresolved `wildguard_judgecomp` subset is present in frozen Test data; a top-level license tag is not an independent permission grant.
 - **Upstream source identifiers visible in the benchmark:** `neuralchemy_v1`, `hackaprompt`, `harmbench`, `harmbench_benign`, and `wildguard_judgecomp`, among others. These are values from the benchmark's `source` metadata, not independent license grants.
 
 Pinned upstream retrieval (this fetch **does not** apply this project's deduplication/audit decisions):
