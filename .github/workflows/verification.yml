@@ -8,6 +8,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: promptshield-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   verify-frozen-project:
     name: Clean Python 3.13 install and frozen-artifact checks
@@ -16,10 +20,10 @@ jobs:
 
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Set up Python 3.13
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: '3.13'
           cache: pip
