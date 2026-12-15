@@ -1,0 +1,10 @@
+# Preserve byte-for-byte frozen research evidence across Windows and Linux.
+# Several frozen files were originally generated with CRLF line endings.
+# Git must not silently normalize them, because config.json stores SHA-256 checks.
+selection_manifest.json -text
+validation_results.csv -text
+data_audit.csv -text
+metrics.csv -text
+predictions.csv -text
+config.json -text
+requirements.lock.txt -text
