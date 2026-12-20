@@ -1,7 +1,7 @@
 r"""PromptShield clean-install smoke test for four-page sidebar-button navigation.
 
 Uses Streamlit AppTest to exercise the same navigation buttons as the current
-Dark Cybersecurity UI and verify the CSV offered for the displayed error groups.
+Dark Cybersecurity UI and verify the downloaded diagnostic CSVs.
 
 Run from project root in clean venv:
     .\.venv\Scripts\python.exe smoke_dashboard.py
@@ -9,6 +9,7 @@ Run from project root in clean venv:
 from __future__ import annotations
 
 from io import BytesIO
+import json
 from pathlib import Path
 from unittest.mock import patch
 
@@ -58,25 +59,65 @@ def click_nav_button(at: AppTest, page: str) -> AppTest:
     return matches[0].click().run()
 
 
-def check_group_export(at: AppTest) -> None:
-    """Capture the actual CSV with source grouping and the size filter enabled."""
+def check_diagnostic_exports(at: AppTest) -> None:
+    """Inspect the actual diagnostic downloads with the group filter enabled."""
     at.selectbox(key="ps_behaviour_group_by").set_value("source")
     with patch.object(st, "download_button", wraps=st.download_button) as downloads:
         at.checkbox(key="ps_behaviour_show_small").uncheck().run()
     assert_no_app_errors(at, "Filtered error groups")
 
-    [payload] = [
-        call.kwargs["data"] for call in downloads.call_args_list
-        if call.kwargs.get("key") == "ps_behaviour_download_error_groups"
-    ]
-    exported = pd.read_csv(BytesIO(payload))
+    csvs = {
+        call.kwargs["key"]: pd.read_csv(BytesIO(call.kwargs["data"]))
+        for call in downloads.call_args_list
+    }
+    exported = csvs["ps_behaviour_download_error_groups"]
     [displayed] = [item.value for item in at.dataframe if "small_group_n_under_20" in item.value.columns]
     pd.testing.assert_frame_equal(exported[displayed.columns], displayed.reset_index(drop=True))
     assert exported["group_by"].eq("source").all()
     assert exported["min_group_size"].eq(20).all()
     assert exported["n"].ge(20).all()
-    assert exported["split"].eq("test").all()
     print("[PASS] Filtered error-group CSV matches the displayed table")
+
+    manifest = json.loads((ROOT / "selection_manifest.json").read_text(encoding="utf-8"))
+    default = manifest["default_model"]
+    logistic = "l1_logistic_regression"
+    expected = {
+        "threshold": ("validation", logistic),
+        "sparsity": ("validation", logistic),
+        "ngram": ("validation", logistic),
+        "reliability": ("test", logistic),
+        "error_groups": ("test", default),
+        "top_errors": ("test", default),
+    }
+    for key, (split, model) in expected.items():
+        table = csvs[f"ps_behaviour_download_{key}"]
+        context = {
+            "split": split, "model": model, "positive_label": 1, "negative_label": 0,
+            "positive_label_meaning": "attack-labelled", "negative_label_meaning": "benign-labelled",
+        }
+        assert all(set(table[column]) == {value} for column, value in context.items()), key
+
+    versions = {entry["model"]: entry["pipeline_sha256"] for entry in manifest["models"]}
+    for key in ("threshold", "reliability", "error_groups", "top_errors"):
+        hashes = csvs[f"ps_behaviour_download_{key}"]["pipeline_sha256"]
+        version = versions[expected[key][1]]
+        assert hashes.astype("string").fillna("").eq(version or "").all(), key
+
+    sparsity = csvs["ps_behaviour_download_sparsity"]
+    assert set(sparsity["representation"]) == {"word_unigrams"}
+    assert sparsity["C"].nunique() >= 5
+    ngram = csvs["ps_behaviour_download_ngram"].set_index("representation")
+    experiments = ROOT / "outputs" / "experiments"
+    if (experiments / "logistic_ngram_comparison_grid_selected.csv").is_file():
+        grid_metadata = experiments / "logistic_ngram_grid_selection_metadata.json"
+        meta = json.loads(grid_metadata.read_text(encoding="utf-8"))
+        assert set(ngram["selection_protocol"]) == {"independent_validation_grid"}
+        assert ngram.loc["word_unigrams", "pipeline_sha256"] == meta["original_frozen_logistic_pipeline_sha256"]
+        assert ngram.loc["word_unigrams_and_bigrams", "pipeline_sha256"] == meta["experimental_bigram_pipeline_sha256"]
+    else:
+        assert set(ngram["selection_protocol"]) == {"fixed_C_comparison"}
+        assert ngram["pipeline_sha256"].isna().all()
+    print("[PASS] Diagnostic CSVs identify their split, labels and model or experiment")
 
 
 def main() -> None:
@@ -99,7 +140,7 @@ def main() -> None:
         check_navigation_buttons(at)
         print(f"[PASS] Streamlit page: {page}")
 
-    check_group_export(at)
+    check_diagnostic_exports(at)
     print("=== STREAMLIT FOUR-PAGE SMOKE TEST: PASS ===")
     print("No classifier was trained, and no Test benchmark was rerun.")
 

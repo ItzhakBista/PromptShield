@@ -25,7 +25,9 @@ PromptShield predicts the **recorded benchmark annotation** from message text (`
 
 The dashboard loads **saved frozen pipelines and reports**. It does not call `.fit()` or run model selection.
 
-The error-group CSV follows the on-screen grouping and minimum group size. It includes `group_by` and `min_group_size`, with 0 representing all group sizes. The error-group and confusion-matrix exports include `split`, `model` and `pipeline_sha256` for fitted models. The confusion matrix also includes the saved `configuration`.
+The diagnostic CSVs identify the evaluation `split`, the `model` and the benchmark label meanings (`0` benign-labelled, `1` attack-labelled). For outputs from a saved pipeline, `pipeline_sha256` identifies the exact fitted artifact. Threshold and feature experiments use Validation, and reliability and error analysis use Test. The sparsity export identifies candidates by `representation` and `C`. The n-gram export adds the selection protocol and the recorded checksum for each saved representation.
+
+The error-group CSV follows the on-screen grouping and minimum group size. It includes `group_by` and `min_group_size`, with 0 representing all group sizes. The confusion-matrix CSV includes the split, the selected model, its saved configuration and its pipeline checksum when applicable.
 
 ## 2. Dataset and provenance
 

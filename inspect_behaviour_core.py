@@ -279,6 +279,7 @@ def load_behaviour_artifacts(root: Path) -> dict:
         "manifest": manifest,
         "default_model": chosen,
         "threshold": numeric,
+        "threshold_metadata": threshold_meta,
         "flag_none": none.iloc[0],
         "sparsity": sparsity,
         "coefficients": coefficients,

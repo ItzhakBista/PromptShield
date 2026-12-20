@@ -12,7 +12,7 @@ import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
-from compare_models_core import MODEL_TITLES, frozen_test_export_context
+from compare_models_core import CLASS_LABEL_CONTEXT, MODEL_TITLES, frozen_model_export_context
 from inspect_behaviour_core import load_behaviour_artifacts
 
 
@@ -107,8 +107,16 @@ def render_threshold(data: dict) -> None:
     threshold_export.loc[len(threshold_export)] = {
         name: data["flag_none"].get(name) for name in threshold_export.columns
     }
-    _download_csv(threshold_export, "logistic_threshold_sweep.csv",
-                  "ps_behaviour_download_threshold")
+    threshold_metadata = data["threshold_metadata"]
+    _download_csv(
+        threshold_export.assign(
+            split=threshold_metadata["split"],
+            model="l1_logistic_regression",
+            pipeline_sha256=threshold_metadata.get("source_model_sha256"),
+            **CLASS_LABEL_CONTEXT,
+        ),
+        "logistic_threshold_sweep.csv", "ps_behaviour_download_threshold",
+    )
 
 
 def render_sparsity(data: dict) -> None:
@@ -175,7 +183,11 @@ def render_sparsity(data: dict) -> None:
         "These are dataset associations while other features are held fixed. "
         "A term is not inherently dangerous or safe."
     )
-    _download_csv(frame, "logistic_l1_sparsity.csv", "ps_behaviour_download_sparsity")
+    experiment_context = {"split": "validation", "model": "l1_logistic_regression", **CLASS_LABEL_CONTEXT}
+    _download_csv(
+        frame.assign(**experiment_context, representation="word_unigrams"),
+        "logistic_l1_sparsity.csv", "ps_behaviour_download_sparsity",
+    )
 
     st.divider()
     st.subheader("Word unigrams vs unigrams + bigrams — Validation")
@@ -235,7 +247,22 @@ def render_sparsity(data: dict) -> None:
         "The primary five-model comparison remains unigram-only. "
         "Feature experiments never replace the frozen default."
     )
-    _download_csv(data["ngram"], "logistic_ngram_comparison_displayed.csv", "ps_behaviour_download_ngram")
+    ngram = data["ngram"]
+    ngram_metadata = data["ngram_grid_metadata"] or {}
+    pipeline_versions = {
+        "word_unigrams": ngram_metadata.get("original_frozen_logistic_pipeline_sha256"),
+        "word_unigrams_and_bigrams": ngram_metadata.get("experimental_bigram_pipeline_sha256"),
+    }
+    _download_csv(
+        ngram.assign(
+            **experiment_context,
+            selection_protocol=(
+                "independent_validation_grid" if data["ngram_grid_corrected"] else "fixed_C_comparison"
+            ),
+            pipeline_sha256=ngram["representation"].map(pipeline_versions),
+        ),
+        "logistic_ngram_comparison_displayed.csv", "ps_behaviour_download_ngram",
+    )
 
 
 def render_reliability(data: dict) -> None:
@@ -290,7 +317,10 @@ def render_reliability(data: dict) -> None:
         "A low Brier score alone does not prove calibration. Estimates concern recorded "
         "benchmark labels, not the probability of a successful exploit."
     )
-    _download_csv(bins, "logistic_reliability_10bins.csv", "ps_behaviour_download_reliability")
+    _download_csv(
+        bins.assign(**frozen_model_export_context(data["manifest"], "l1_logistic_regression", split="test")),
+        "logistic_reliability_10bins.csv", "ps_behaviour_download_reliability",
+    )
 
 
 def render_distribution_shift(data: dict) -> None:
@@ -358,6 +388,7 @@ def render_distribution_shift(data: dict) -> None:
 
 def render_errors(data: dict) -> None:
     default = data["default_model"]
+    export_context = frozen_model_export_context(data["manifest"], default, split="test")
     st.subheader(f"Ten strongest mistakes — {MODEL_TITLES[default]} (frozen Test)")
     st.caption(
         "Ranked only among misclassifications, by absolute distance from the frozen "
@@ -431,7 +462,7 @@ def render_errors(data: dict) -> None:
         st.plotly_chart(chart, width="stretch")
         _download_csv(
             groups.assign(
-                **frozen_test_export_context(data["manifest"], default),
+                **export_context,
                 min_group_size=min_group_size,
             ),
             "default_error_groups.csv", "ps_behaviour_download_error_groups",
@@ -442,7 +473,10 @@ def render_errors(data: dict) -> None:
         "is N/A if a group contains no attack-labelled cases. Small groups are marked "
         "because their rates are less stable."
     )
-    _download_csv(errors, "default_top_test_errors.csv", "ps_behaviour_download_top_errors")
+    _download_csv(
+        errors.assign(**export_context),
+        "default_top_test_errors.csv", "ps_behaviour_download_top_errors",
+    )
 
 
 def render_inspect_model_behaviour(root: Path) -> None:

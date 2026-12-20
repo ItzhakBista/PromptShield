@@ -35,13 +35,13 @@ METRIC_COLUMNS = (
     "validation_false_positive_rate",
 )
 PR_COLUMNS = ("model", "precision", "recall", "threshold")
-PR_CONTEXT = {
-    "split": "test",
+CLASS_LABEL_CONTEXT = {
     "positive_label": 1,
     "positive_label_meaning": "attack-labelled",
     "negative_label": 0,
     "negative_label_meaning": "benign-labelled",
 }
+PR_CONTEXT = {"split": "test", **CLASS_LABEL_CONTEXT}
 
 
 def _require_columns(frame: pd.DataFrame, columns: tuple[str, ...], name: str) -> None:
@@ -207,7 +207,12 @@ def confusion_table(row: pd.Series) -> pd.DataFrame:
     })
 
 
-def frozen_test_export_context(manifest: dict, model: str) -> dict[str, str | None]:
+def frozen_model_export_context(manifest: dict, model: str, *, split: str) -> dict[str, str | int | None]:
     """Identify the split and fitted pipeline for a stand-alone CSV."""
     entry = next((item for item in manifest.get("models", []) if item["model"] == model), {})
-    return {"split": PR_CONTEXT["split"], "model": model, "pipeline_sha256": entry.get("pipeline_sha256")}
+    return {
+        "split": split,
+        "model": model,
+        "pipeline_sha256": entry.get("pipeline_sha256"),
+        **CLASS_LABEL_CONTEXT,
+    }

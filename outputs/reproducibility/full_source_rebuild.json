@@ -1,6 +1,6 @@
 {
   "status": "PASS",
-  "started_utc": "2026-12-20T14:22:23.243394+00:00",
+  "started_utc": "2026-12-20T18:36:21.161414+00:00",
   "python": "3.13.5",
   "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
   "input_code_report_and_lock_sha256": {
@@ -10,8 +10,8 @@
     "build_config.py": "87fafa047f9d361b19b848c46ead6436759367bc64e1d86771a7754e2797a98b",
     "cleanup_test_probe_cache.py": "382da8b1f470612bf0c386028156fe6f3c1777ea39428c123cd37cbb3e6840cc",
     "collect_promptshield_report_inputs.py": "7f308f38545460e042e404c9a93b5a8405b640eae776e7866dd7092aa25b5618",
-    "compare_models_core.py": "0f15bcfc640e7b49e8cc8341c489b79edbdced686736b0de2d495f2fc0d5f855",
-    "compare_models_page.py": "3c42e005c392246d883cdae085cdc220f6435e72c69f77a273d6af147eeefbec",
+    "compare_models_core.py": "75e9e16ca17fa5e32a166ad7cc989d8d39d095a9f83074115510599f68473201",
+    "compare_models_page.py": "39d1dc9b72971eb48891e61e1b4d75652698f35efc3a3159834b909dd69332be",
     "data_audit.py": "344ea9b5bc6db14bbe6a3e07d194698400a8e9e7ad63fad681df96b5de3b0618",
     "data_overview_filters.py": "cb64919b98444e57ce360b859b30da8ce5056251d9d269cbe7b5e0c168d6e02a",
     "eda.py": "c06edb7d126154e1b276d3b0f5b883d74df1e00fd0bfa3f1cf9b1dce926833f8",
@@ -19,8 +19,8 @@
     "explore_dataset.py": "7a25bd22426c20affc0d025933db61e05b1e8fe95a7114bbe5e3c84b0f1c1d4c",
     "finalize_data_audit.py": "c96c9f6f62111022b0fea8df6b0bb4321deb22c9ed8c605cf2c3d5840479f058",
     "git_preflight.py": "79a5b619e34d7f7213feae4bf88dd64419f03523ead65b89d036baf50627188f",
-    "inspect_behaviour_core.py": "82f4fa7a6d386abc49f013823002c618c1b81aee75fd1f2b88fab3e805af27b9",
-    "inspect_behaviour_page.py": "5b6cb33fb493da0480ebd1f0b344730914556d07c3c421a54b3a7abaf406c34b",
+    "inspect_behaviour_core.py": "4d3f3d9f0ce8231e0500483068d2052d50fbda49d00d7bdcea50f91de929e748",
+    "inspect_behaviour_page.py": "5809b8ece5f2019c11c612e54807879afc18ca80bfa2e8fa6f6aebf059bc3647",
     "inspect_tfidf.py": "7a58ca9b03e4c0bd4e3cb8d36d87b8b67a09dee2b3820e0514e53ab01091d160",
     "linear_svm.py": "da381b13479a7611173a3b9f306d9145bf854b85f76de7feb9d0b4d97139ff1a",
     "logistic_feature_experiments.py": "417be3607318a958df04264d672bebccc15dadc47e6906d15b269aebf3e1e761",
@@ -33,7 +33,7 @@
     "reproduce_project.py": "d7563e863ceaec7ef25daa4206168b43db41a2669d904ea03dd8ea52efe61621",
     "review_near_duplicates.py": "2e6057ee6e3ecf0871153f90e7f5fad28138f0d3081f7bdb1786721e7ffe8f94",
     "select_default_model.py": "b61e047b5f8bad635b08cf3df530233a791a253e7e26e159e85a1acb6b624886",
-    "smoke_dashboard.py": "208069286433253c5b8c796807674bf34cfaf347caafad5af7b44c2e870be1f2",
+    "smoke_dashboard.py": "c2a4a5af41605c4352efcbb1633770b115023cf82f36e11401d2bfbca63dce96",
     "source_dataset.py": "c4824f1987052428b7ba0307f2a2eb339c0158fb90f08197b29ad5daaecf5c25",
     "test_analyze_prompt_interactions.py": "001fd0efde3571c2beb0cfc31caa94dfd78a0d295322b426841eb8dfc8dd6954",
     "test_assignment_fixture.py": "5920ec4a99a1063d8c0f0f33ff78844c346ca018b9ca65e3027ad3731a536d84",
@@ -49,7 +49,7 @@
     "test_sidebar_alignment.py": "89c26f8f45c23b8698a7585ab4e1bfc40da3e209f5b32f742d3e0620f218117d",
     "test_sidebar_navigation.py": "db3d9f2ef8c73236fc9d07abe19c403394e689ce8d72a882140014e11ba6ce71",
     "test_streamlit_width_compat.py": "71d44bc277d68a44965fc3d20cb5965f81451ec8ad5e03d22227c3834a4217c4",
-    "test_strict_review_fixes.py": "38a13772ca7966dad49977da967b9f06bb2b5159d985c4974c59e0eda315bafa",
+    "test_strict_review_fixes.py": "8953e2c5df960f8783022f8e1e32c6baf0679439e111d08950e5a95376ffd723",
     "test_training_boundary_helpers.py": "b43bdea5a54bdbdc4000427bdcff35f5df78f35bbc4ce8fb23abdf60b8916042",
     "test_ui_theme.py": "653cec25317085a9a9395e0167911972e7cfd074e55bd239698727fd14e99f6e",
     "test_upstream_provenance.py": "997899942db94a93c03268a887f78a420c10221b8385fdeeea81574cebd35ec4",
@@ -72,7 +72,7 @@
         "source_dataset.py"
       ],
       "exit_code": 0,
-      "seconds": 25.525,
+      "seconds": 25.855,
       "log": "reproduction_logs/01_download_pinned_source.log",
       "log_sha256": "1b531d7f7eb7ab785792579a77d16ea8133c638d2fa6c2935fe6c77db43e0251"
     },
@@ -83,7 +83,7 @@
         "data_audit.py"
       ],
       "exit_code": 0,
-      "seconds": 2.826,
+      "seconds": 3.034,
       "log": "reproduction_logs/02_raw_duplicate_audit.log",
       "log_sha256": "2c4dd43d76142e1ea4cd361781bf60b1469c7611a7466322df49159b0d9328b8"
     },
@@ -94,7 +94,7 @@
         "review_near_duplicates.py"
       ],
       "exit_code": 0,
-      "seconds": 0.471,
+      "seconds": 0.467,
       "log": "reproduction_logs/03_restore_reviewed_pair_order.log",
       "log_sha256": "cc582f5cf7d6f74f55c8653b92829dd4e2fac43c2aa35f9b1c88984244cd6f99"
     },
@@ -105,7 +105,7 @@
         "finalize_data_audit.py"
       ],
       "exit_code": 0,
-      "seconds": 1.473,
+      "seconds": 1.421,
       "log": "reproduction_logs/04_apply_frozen_cleaning_policy.log",
       "log_sha256": "b9367a51cc68b6ae4792d81011012a80d8529e56c82e5f404029c82f743fdeb7"
     },
@@ -116,7 +116,7 @@
         "eda.py"
       ],
       "exit_code": 0,
-      "seconds": 1.822,
+      "seconds": 1.875,
       "log": "reproduction_logs/05_train_validation_EDA.log",
       "log_sha256": "e4360eb0ad11c5c52e1654d19ebb024a05e53691aefdf043035cd24d242ad905"
     },
@@ -127,7 +127,7 @@
         "inspect_tfidf.py"
       ],
       "exit_code": 0,
-      "seconds": 1.824,
+      "seconds": 1.927,
       "log": "reproduction_logs/06_train_only_TFIDF_diagnostics.log",
       "log_sha256": "52aabf35aad70c268d4d48bb6436540fc74e83973fc2d0ae09dda2e2e1ce2072"
     },
@@ -138,7 +138,7 @@
         "baseline.py"
       ],
       "exit_code": 0,
-      "seconds": 2.32,
+      "seconds": 1.785,
       "log": "reproduction_logs/07_majority_baseline.log",
       "log_sha256": "cd359bdddc1146ac35f0b1132fa8b217e4334a9f2640fc1aace569384ae17ba2"
     },
@@ -149,9 +149,9 @@
         "naive_bayes.py"
       ],
       "exit_code": 0,
-      "seconds": 2.596,
+      "seconds": 2.276,
       "log": "reproduction_logs/08_naive_bayes_grid.log",
-      "log_sha256": "d507c667d43806c34438b53a01ef9bff23899140f7d3bd252651556385106589"
+      "log_sha256": "b1cd2a29dc9c490845f7aed8f0ea62306c5f649c681b2862f489f71fdc1ab559"
     },
     {
       "name": "L1_logistic_grid",
@@ -160,7 +160,7 @@
         "logistic_regression.py"
       ],
       "exit_code": 0,
-      "seconds": 2.379,
+      "seconds": 2.55,
       "log": "reproduction_logs/09_L1_logistic_grid.log",
       "log_sha256": "49eb7eb444b6ab908f0776d5537a024e3bd37cd0c48f05459a58a17026e9b385"
     },
@@ -171,9 +171,9 @@
         "linear_svm.py"
       ],
       "exit_code": 0,
-      "seconds": 2.479,
+      "seconds": 2.329,
       "log": "reproduction_logs/10_linear_SVM_grid.log",
-      "log_sha256": "f437f957de43aa35de971068277fc2e8c5c37e84a1863f334090649efee8d358"
+      "log_sha256": "5957c04290448603336a22493a363b0b3ada02cdc3f860ba78a192741e84ef69"
     },
     {
       "name": "random_forest_grid",
@@ -182,9 +182,9 @@
         "random_forest.py"
       ],
       "exit_code": 0,
-      "seconds": 3.947,
+      "seconds": 3.84,
       "log": "reproduction_logs/11_random_forest_grid.log",
-      "log_sha256": "42610b07c764d2b647b8030c77f0e29d10e1d84a565a77a5bec2564fb8b3270b"
+      "log_sha256": "76124db6294f77ea09c0577616536b731de00c4a26cba9c87c0923cbb3658b86"
     },
     {
       "name": "freeze_validation_selection",
@@ -193,7 +193,7 @@
         "select_default_model.py"
       ],
       "exit_code": 0,
-      "seconds": 2.29,
+      "seconds": 2.177,
       "log": "reproduction_logs/12_freeze_validation_selection.log",
       "log_sha256": "a8d15f242ce7ae7dfc8f9c8548e046f0fa8b6395936e2999e96c742298497b53"
     },
@@ -204,9 +204,9 @@
         "logistic_threshold_sweep.py"
       ],
       "exit_code": 0,
-      "seconds": 2.649,
+      "seconds": 2.777,
       "log": "reproduction_logs/13_validation_thresholds.log",
-      "log_sha256": "7b1819f5ebbc01f5c877d8c5603a2b7ae402f3de79da3246cfd575b412761aaa"
+      "log_sha256": "5ed977b35e4e832955c645dafa81cd26cf9394c58e7a93c9b0366c450e6666e2"
     },
     {
       "name": "L1_and_fixed_C_feature_experiment",
@@ -215,7 +215,7 @@
         "logistic_feature_experiments.py"
       ],
       "exit_code": 0,
-      "seconds": 3.632,
+      "seconds": 3.533,
       "log": "reproduction_logs/14_L1_and_fixed_C_feature_experiment.log",
       "log_sha256": "355e22ce9b8452f5661a08ac8df814332b2e483bf5aa58a37f97b1b0f10c9cee"
     },
@@ -226,9 +226,9 @@
         "repair_ngram_grid.py"
       ],
       "exit_code": 0,
-      "seconds": 3.178,
+      "seconds": 3.029,
       "log": "reproduction_logs/15_independent_bigram_C_grid.log",
-      "log_sha256": "2d83154ae2ff096380703e4675281d1b69da14e941fc978fa98165e162261a8f"
+      "log_sha256": "e7d287d8a6f96fe8772593f03c7548cf0636f4699da74430cc9554c22ae6e101"
     },
     {
       "name": "single_frozen_Test_evaluation_in_rebuild",
@@ -237,9 +237,9 @@
         "evaluate_frozen_models.py"
       ],
       "exit_code": 0,
-      "seconds": 4.099,
+      "seconds": 4.13,
       "log": "reproduction_logs/16_single_frozen_Test_evaluation_in_rebuild.log",
-      "log_sha256": "882187a5ed3d80f2efd24a335a42dafd0849f8229e84fb978fa247d8b3ecb7eb"
+      "log_sha256": "4c185fb16659d11075106af3cb48eb23576b8df38b176d1426706625a1e28ba0"
     },
     {
       "name": "build_rebuilt_config",
@@ -248,7 +248,7 @@
         "build_config.py"
       ],
       "exit_code": 0,
-      "seconds": 1.68,
+      "seconds": 1.532,
       "log": "reproduction_logs/17_build_rebuilt_config.log",
       "log_sha256": "cc41f7ec0aaf129d6d7260e88735815b7c59c688ce8b7c7ebfacbf7f5ca9570a"
     },
@@ -260,7 +260,7 @@
         "--no-report"
       ],
       "exit_code": 0,
-      "seconds": 2.829,
+      "seconds": 2.977,
       "log": "reproduction_logs/18_rebuilt_integrity.log",
       "log_sha256": "72fd8ff9e3c64867b679899a657a0a4968c75bfdd6e4930f4c854e9014a1f00d"
     },
@@ -273,9 +273,9 @@
         "-q"
       ],
       "exit_code": 0,
-      "seconds": 18.795,
+      "seconds": 19.101,
       "log": "reproduction_logs/19_rebuilt_regression_suite.log",
-      "log_sha256": "6d2cec3696cd0d73ebad98de5cbcd482d8fdb1299b38aeeea02b76239de5f55f"
+      "log_sha256": "3f87d24f9bb627891c18a519ddb6bc247b365e3fc331dcb2891e73fca52fd24c"
     },
     {
       "name": "rebuilt_four_pages",
@@ -284,9 +284,9 @@
         "smoke_dashboard.py"
       ],
       "exit_code": 0,
-      "seconds": 3.63,
+      "seconds": 3.43,
       "log": "reproduction_logs/20_rebuilt_four_pages.log",
-      "log_sha256": "967dda2fba35182b59fe93c02e8599473d7f012d1e73497b7542615c21e5fd22"
+      "log_sha256": "482d144a68d8eaca1a456cbda9909664eeb35248fad741bf8b4ababd11eed5b1"
     }
   ],
   "original_experiment_chronology": "See report.pdf and ai_log.md; this is a later independent reconstruction.",
@@ -597,7 +597,7 @@
     "data/cleaned_dataset/validation/dataset_info.json": "78767fd98d6b5dce8554b9cc382142a9685dabe1bd15cbde45c5bd3acf17bcea",
     "data/cleaned_dataset/validation/state.json": "0e22a9f290a09e1ef7d339e222aca2fa84df4242106d16c6918e1ab8292e2e85",
     "data_audit.csv": "69b04709eaa445f5267a179b5e561a60266f89d9809bbddd3ab6bf6d262cb607",
-    "metrics.csv": "5bd0ce72590d5ade422d7b912bf0ffa36f59d879dbcbf26eae4c3e6b1aca18bd",
+    "metrics.csv": "a7212e029c3de54b86ea54deaeb12ddaabc01d36993f4c28dc08bec63e77e953",
     "near_duplicate_assessments.csv": "57f08edaafabcb2bcf431bfab123be91830373dc5e9faa7c54555fa06ceea5bd",
     "outputs/audit/duplicate_groups.csv": "7880b4036fee20a96b88f1ac5c17e8fd411ed4fb9b6d1bac096f480ed6782429",
     "outputs/audit/duplicate_rows.csv": "a7375584df8ceb408d81ff9c08a50a2c435d28f03c05ef032cf8190246db3e3b",
@@ -625,32 +625,32 @@
     "outputs/evaluation/precision_recall_curves.csv": "dbeaaf0f80642cd057e168136daff8214d1779ec9052a5904022e498c266530c",
     "outputs/evaluation/test_evaluation_metadata.json": "955159a3869d525f1684fba29487baa9b1483f8746c6579136060bd12e160a0f",
     "outputs/evaluation/test_precision_recall_curves.png": "fb92f32543128d7a813af65bcb40c5c39a947597ee4a53a253309256328dbeb1",
-    "outputs/experiments/logistic_bigram_c_grid.csv": "62905b4735f0999893e0358c46c4bd403fd737b458d2780f94d4f2ead0eec267",
+    "outputs/experiments/logistic_bigram_c_grid.csv": "11a92b4e77c9e0d97f480642b5c73968a30af57da694ee35e321ac220c7f43d7",
     "outputs/experiments/logistic_bigram_selected_features.csv": "04bb42cb8bc483dffe86bcaeaa8a5bd84ace4aa57aeb374d49345015b3d53e95",
     "outputs/experiments/logistic_feature_experiments_metadata.json": "e8704903bdb7ed6bb663b402aacddba630c395cbeea973582a87dbb6a0e7362e",
     "outputs/experiments/logistic_l1_f1.png": "cb922fca677f98673abc7379947ed3d34a26fc9c13ff8ee25ffccf9b98f6414a",
     "outputs/experiments/logistic_l1_sparsity.csv": "ba88836d8635b8dc8e85756ddf66addfe442e08c828423897dbed5a39e7de2e3",
     "outputs/experiments/logistic_l1_sparsity.png": "fc92c5962dfb86fbc4ecdd7f6dbf69139a8abceb1a48c668a604450b48f3fe91",
-    "outputs/experiments/logistic_ngram_comparison.csv": "fb523d7c96df75879c364290ade3bd9889807e44bd08e1c93bb42486918eca68",
+    "outputs/experiments/logistic_ngram_comparison.csv": "ce766cf053ebacd145557f757df7284274bb082af9a4178a4e53b18a346ca826",
     "outputs/experiments/logistic_ngram_comparison_grid_selected.csv": "15b61dd965097b91eddafbcc6f77938e48ef5149419021b755122c7c23bfc091",
     "outputs/experiments/logistic_ngram_f1.png": "253c403b394f079367dd696ee38cd2eb0c367365ca23a8bc22a7665a1f6b0c69",
     "outputs/experiments/logistic_ngram_grid_selection_metadata.json": "b85b4e5bda7d22eb67fa4de892cc6f5d666a864599573538acb534b919f4082b",
     "outputs/experiments/logistic_threshold_counts.png": "a83a62055700da3dc256f147f901e11b7c486e28732b01f79188a88bff59aab2",
     "outputs/experiments/logistic_threshold_rates.png": "cb702c0b35a6d4d23dc6b45bda23040f01fda3e9599a74b06f65f475acb6489f",
     "outputs/experiments/logistic_threshold_sweep.csv": "7ffa2a07f942af019842f502db2aa8f62a48a759b71f6a8d379fbd8142764796",
-    "outputs/experiments/logistic_threshold_sweep_metadata.json": "4633559411dc9c62b2216e983592c0c1d828df27afebc190d8e2b2e8fa3c2bf5",
+    "outputs/experiments/logistic_threshold_sweep_metadata.json": "00944b090da3d50d5311b06732cbe8493506822cd63c7216dc2298610c8d715b",
     "outputs/models/baseline_validation.json": "54d00d56dd0584c858d38dee0fd1094b48ea029534eb67924cb0d443ff5babc4",
     "outputs/models/linear_svm_selection.json": "46e931d485cbf6e53f9709504f38a1cec013c1e13eaca88ad203fa1a656caa4f",
-    "outputs/models/linear_svm_validation.csv": "f3073aec8ce8766d47848161e02fc03b22cc56bdc1816e47c8ab2da20908dbc8",
+    "outputs/models/linear_svm_validation.csv": "55d2713ad593bbd73f5441f0ecbd4bfa9ffd9b6f1e7daf2fc1fa48db2ac152e8",
     "outputs/models/linear_svm_validation_predictions.csv": "3be7625ce092eba7d0085b484ae0ff598c7dcc5f60cf46ab29e121caf5d78caf",
     "outputs/models/logistic_coefficients.csv": "e87ebd8d11cda2389dcfb4698597326775df9691cdf068dbd4c1facc0bec7cf9",
     "outputs/models/logistic_selection.json": "b2c28b5e748d0ecbba2626629e8b33eebdcdb19339e9d98eeb68f5c53e2b8635",
-    "outputs/models/logistic_validation.csv": "8ac1f2307fa8eb9c53c1411c8d22241736e92d355dad54c86c81df060e6b49f1",
+    "outputs/models/logistic_validation.csv": "38861037c1ad46cab194141836dac65a15ec5aa0ae66b760eb985ff0686f47f6",
     "outputs/models/logistic_validation_predictions.csv": "094239ab1c5ff495545cbed4eb7c84bef265121e8162b0a5cefd268a1bb8ab94",
     "outputs/models/naive_bayes_selection.json": "236f7c5246b3f43b0eb1d2af0298dc124409887ea13883f4549c6a043a5399b4",
-    "outputs/models/naive_bayes_validation.csv": "753f0d45de6259d9aaad983712bb3b159b00678db16254a7e3c585fa249cc24c",
+    "outputs/models/naive_bayes_validation.csv": "25dcfac62eda11130e4914f35147640abdc6c7c3a566bcbfce97d13719321491",
     "outputs/models/random_forest_selection.json": "9624294712cd362fadc264df7adc2421fb0f0449ad2089ff8ef1ec513c3c8800",
-    "outputs/models/random_forest_validation.csv": "4c88ef707296760da60e6a859538854ce997357ff45dbc58916fc43b453486cf",
+    "outputs/models/random_forest_validation.csv": "7315ab089efe113dc3748ec2ef3c4e9ca241c4db0f8fcb66d37a05b8397efe28",
     "outputs/models/random_forest_validation_predictions.csv": "ddc5471b1e07566b0878048a85cc6e555d5ad39d1d3f062d87450d23c2911410",
     "predictions.csv": "7079750f30649d08fe4597a53dba431b15b735818bd62fef0a1647a75660e781",
     "report.pdf": "894d923485eda84783aa871df096937812a2d8f9d1cb692dafbd648755da216a",
@@ -658,5 +658,5 @@
     "validation_results.csv": "2c20cd0a25ea3515fb9cbb36fe30d9995d95242fb9227f510d063f3daff63e57"
   },
   "reference_scientific_artifacts_unchanged": true,
-  "finished_utc": "2026-12-20T14:23:56.043293+00:00"
+  "finished_utc": "2026-12-20T18:37:53.288141+00:00"
 }

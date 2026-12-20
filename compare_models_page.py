@@ -15,7 +15,7 @@ import streamlit as st
 
 from compare_models_core import (
     MODEL_ORDER, MODEL_TITLES, LEARNED_MODELS,
-    confusion_table, frozen_test_export_context, load_compare_artifacts,
+    confusion_table, frozen_model_export_context, load_compare_artifacts,
 )
 
 
@@ -215,7 +215,8 @@ def render_compare_models(root: Path) -> None:
         st.write("**Recall:**", percent_or_na(selected["recall"]))
         st.write("**False-positive rate:**", percent_or_na(selected["false_positive_rate"]))
         matrix_export = matrix.assign(
-            **frozen_test_export_context(manifest, chosen), configuration=selected["configuration"],
+            **frozen_model_export_context(manifest, chosen, split="test"),
+            configuration=selected["configuration"],
         )
         st.download_button(
             "Download selected confusion matrix",

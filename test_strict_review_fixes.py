@@ -14,6 +14,7 @@ import pandas as pd
 import plotly.graph_objects as go
 
 from cleanup_test_probe_cache import cleanup_probe_caches, locate_probe_caches, PROBE_MARKER
+from compare_models_core import frozen_model_export_context
 
 ROOT = Path(__file__).resolve().parent
 
@@ -38,9 +39,13 @@ def _render_reliability_with_fake_ui(frame: pd.DataFrame):
     assert len(nodes) == 1
     compiled = compile(ast.Module(body=nodes, type_ignores=[]), "actual-reliability-render", "exec")
     st = _StreamlitCapture()
-    env = {"st": st, "go": go, "np": np, "_download_csv": lambda *a, **k: None}
+    env = {
+        "st": st, "go": go, "np": np,
+        "frozen_model_export_context": frozen_model_export_context,
+        "_download_csv": lambda *a, **k: None,
+    }
     exec(compiled, env)
-    env["render_reliability"]({"brier": 0.03274244, "reliability": frame})
+    env["render_reliability"]({"brier": 0.03274244, "reliability": frame, "manifest": {}})
     assert len(st.plots) == 1
     return st.plots[0].data[1]
 
