@@ -2,7 +2,7 @@
 
 **Course:** Foundations of Data Science, Classical Final Project  
 **Tool used:** ChatGPT (for design discussion, explanations, code drafts and debugging).  
-**Scope:** Reconstructed from the actual PromptShield development conversation and developer-run outputs, through 26 November 2026. The requests below are **paraphrases**, not verbatim quotations. For a submission requiring literal transcripts, link or attach authentic conversation exports; do not present paraphrases as exact prompts. AI-drafted code is explicitly acknowledged.
+**Scope.** This log summarizes the PromptShield development conversation and verification outputs through 20 December 2026. The requests are paraphrased, and the log identifies AI-drafted code.
 
 The project used AI assistance extensively, but the key scientific choices were checked by executing code, examining CSVs, checking metric consistency and running verification scripts. Frozen model selection was based on Validation; the later Test comparison did not change the selected model.
 
@@ -124,7 +124,7 @@ The project used AI assistance extensively, but the key scientific choices were 
 - **What I asked:** Generate an accurate `config.json`, verify the environment lock and perform a clean-copy installation.
 - **Initial issue / correction:** `build_config.py` initially required a `decision_rule` field missing from older Logistic metadata. The script was corrected to infer the expected threshold rule from verified model type and threshold while checking any explicitly stored rule for consistency. An initial PowerShell command had an inner-quote escaping problem and was corrected.
 - **Decision:** Keep the frozen metadata and model hashes unchanged; create `config.json` as a record of the completed experiment.
-- **How I checked:** `build_config.py --check` passed. The earlier clean-copy run installed Python 3.13.17 dependencies from `requirements.lock.txt`, passed 11 then-current unit tests, all seven integrity groups and all four Streamlit page smoke tests. **This clean-copy PASS was before the subsequent review fixes, so a final clean-copy run is still required.**
+- **How I checked.** `build_config.py --check` passed. The earlier clean-copy run installed Python 3.13.17 dependencies from `requirements.lock.txt`, passed 11 then-current unit tests, all seven integrity groups and all four Streamlit page smoke tests. The 20 December 2026 clean reconstruction passed 93 tests and all 20 stages on Linux / Python 3.13.5. [Execution receipt](outputs/reproducibility/full_source_rebuild.json)
 - **Evidence:** `build_config.py`, `config.json`, `requirements.lock.txt`, `verify_clean_install.ps1`, `smoke_dashboard.py`, `test_assignment_fixture.py`.
 
 ## General policy and limitations of AI use
