@@ -36,6 +36,8 @@ from sklearn.metrics import (
     precision_recall_curve,
 )
 
+from compare_models_core import PR_CONTEXT
+
 ROOT = Path(__file__).resolve().parent
 DATA_DIR = ROOT / "data" / "cleaned_dataset"
 MANIFEST_PATH = ROOT / "selection_manifest.json"
@@ -166,14 +168,15 @@ def median_inference_ms(model_name, pipeline, texts, majority_class, expected):
     return float(np.median(samples))
 
 
-def make_pr_curve(model_name, labels, scores):
+def make_pr_curve(model_name, labels, scores, pipeline_sha256):
     precision, recall, thresholds = precision_recall_curve(
         labels, scores, pos_label=1
     )
     # The final PR point has no corresponding threshold.
     rows = [
         {"model": model_name, "precision": float(p), "recall": float(r),
-         "threshold": float(thresholds[i]) if i < len(thresholds) else None}
+         "threshold": float(thresholds[i]) if i < len(thresholds) else None,
+         **PR_CONTEXT, "pipeline_sha256": pipeline_sha256}
         for i, (p, r) in enumerate(zip(precision, recall))
     ]
     return rows, precision, recall
@@ -293,7 +296,7 @@ def main():
                 raise AssertionError(f"{model_name}: invalid score vector")
             ap = float(average_precision_score(labels, scores))
             model_pr_rows, precisions, recalls = make_pr_curve(
-                model_name, labels, scores
+                model_name, labels, scores, entry["pipeline_sha256"]
             )
             pr_rows.extend(model_pr_rows)
             curves[model_name] = (precisions, recalls, ap)

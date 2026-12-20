@@ -27,7 +27,7 @@ import pandas as pd
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics import confusion_matrix
 
-from compare_models_core import load_compare_artifacts, MODEL_ORDER
+from compare_models_core import load_compare_artifacts, MODEL_ORDER, validate_pr_export_context
 from inspect_behaviour_core import load_behaviour_artifacts
 from portable_paths import trusted_model_file
 
@@ -36,7 +36,7 @@ SPLITS = ("train", "validation", "test")
 LEARNED_MODELS = tuple(m for m in MODEL_ORDER if m != "majority_baseline")
 PROTECTED_FILES = [
     "selection_manifest.json", "validation_results.csv", "metrics.csv",
-    "predictions.csv", "data_audit.csv",
+    "predictions.csv", "data_audit.csv", "near_duplicate_assessments.csv",
 ]
 
 
@@ -190,6 +190,14 @@ def check_dataset_and_audit(root: Path) -> tuple[dict, dict]:
             if left in row_data and right in row_data:
                 require(row_data[left]["split"] == row_data[right]["split"],
                         f"Reviewed near-duplicate link crosses splits: {left}/{right}")
+        reviewed = pd.read_csv(near_path.with_name("near_duplicate_decisions.csv"), keep_default_na=False)
+        assessments = pd.read_csv(root / "near_duplicate_assessments.csv", keep_default_na=False)
+        require(reviewed["decision"].eq("link").all(), "Candidate link decision changed")
+        require(len(reviewed) == len(near), "Missing reviewed near-duplicate pairs")
+        pd.testing.assert_frame_equal(
+            reviewed[assessments.columns].reset_index(drop=True),
+            assessments.reset_index(drop=True),
+        )
     return dataset, summary
 
 
@@ -306,13 +314,16 @@ def run_verification(root: Path, replay_size: int = 12,
         return result
 
     # First check saved summaries with independent core validators.
-    compare = verify(
+    compare = load_compare_artifacts(root)
+    validate_pr_export_context(compare["pr"], compare["manifest"])
+    verify(
         "compare_models_artifacts",
-        lambda: load_compare_artifacts(root),
+        lambda: compare,
         lambda bundle: {
             "default_model": bundle["manifest"]["default_model"],
             "models": list(bundle["test"]["model"]),
             "test_rows": int(bundle["test"]["n"].iloc[0]),
+            "pr_export_versions_match_frozen_manifest": True,
         },
     )
     verify("inspect_behaviour_artifacts", lambda: {

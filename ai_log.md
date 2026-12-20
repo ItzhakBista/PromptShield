@@ -161,3 +161,11 @@ The project used AI assistance extensively, but the key scientific choices were 
 - **Decision:** After checking that the assignment does not explicitly require contacting a maintainer, the owner chose not to send the proposed inquiry.
 - **Action:** No third-party message or Issue was sent. Removed the unused draft and pending-approval wording; the source review records the available evidence and the unverified historical HackAPrompt release as a documented limitation.
 - **Boundary:** The decision does not establish an unknown source revision or a new redistribution permission. The verified JudgeComparison mapping, original MIT notice, all frozen data/models and scientific benchmark results remain unchanged.
+
+
+## Interaction 17 — Review evidence and export context (20 December 2026)
+
+- **Request:** Resolve the remaining audit, error-analysis, report, export and edge-case testing findings against the assignment.
+- **Duplicate audit:** Reviewed the textual differences in all 70 candidate pairs. Recorded 63 close variants and seven shared templates, each with a textual rationale. The reconstruction takes these annotations as a reviewed input and checks candidate identities before applying split isolation. [Pair assessments](near_duplicate_assessments.csv)
+- **Diagnostics and report:** Decomposed three saved SVM margins into the intercept and signed term contributions, verified their sums against the saved scores and linked the official JudgeComparison evidence. Added the measured Naive Bayes false-alert trade-off and the Random Forest Validation and fit-time comparison. [Report](report.pdf)
+- **Export and verification:** Added the Test split, label meanings and pipeline SHA-256 to each PR row. Independent reconstruction checks those hashes against each run's manifest. Added AppTest cases for empty features and missing pipeline files, and ran all 93 tests. [PR export](outputs/evaluation/precision_recall_curves.csv) · [Regression tests](test_analyze_prompt_interactions.py)

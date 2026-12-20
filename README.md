@@ -51,7 +51,7 @@ This downloads the three immutable core Parquet files and checks their recorded 
 | Test | 942 | 942 | 390 | 552 |
 | **Total** | **6,274** | **6,248** | **2,537** | **3,711** |
 
-The audit identified **70** reviewed near-duplicate candidate pairs (including **26** cross-split pairs). Normalization uses NFKC, casefold and collapsed whitespace; 5-character shingles and a Jaccard threshold of at least 0.90 apply to texts of at least 40 characters. Transitive linked families are isolated by split priority **Test > Validation > Train**. Cleaning excluded **26** records: **24** linked to a higher-priority split and **2** same-label normalized duplicates. Conflicting labels in related templates were not silently changed. Evidence: `data_audit.csv`, `outputs/audit/split_manifest.csv`, `outputs/audit/near_duplicate_decisions.csv`, and audit scripts.
+The audit identified **70** near-duplicate candidates, including **26** cross-split pairs. The pair assessments document **63 close variants** and **7 shared templates with substantive changes**, with evidence for each pair. Both relationships link related examples for split isolation. Normalization uses NFKC, casefold and collapsed whitespace. Character 5-shingle Jaccard similarity must be at least 0.90 for texts of at least 40 characters. The transitive linking policy prioritizes **Test > Validation > Train**. Of the **26** excluded rows, **24** were linked to a higher-priority split and **2** were same-label normalized duplicates. [Pair assessments](near_duplicate_assessments.csv) · [Review decisions](outputs/audit/near_duplicate_decisions.csv) · [Split manifest](outputs/audit/split_manifest.csv)
 
 Under the main unigram representation, **46/937** Validation messages produce zero recognized TF-IDF features, and all 46 carry recorded label 1. This is an important representation limitation, not a reason to delete or relabel records.
 
@@ -113,7 +113,7 @@ Regular read-only verification commands:
 .\.venv\Scripts\python.exe build_config.py --check
 ```
 
-The current suite has **91 passing tests**, including actual AppTest clicks for prediction, separate recorded-label access, stale-result clearing after row/model/source/text changes, blank input and saved-score replay for all five methods. Integrity checks verify the original frozen evidence independently. To verify a separate Windows installation, run the script below on Windows; historical runs are not presented as a new execution.
+The current suite has **93 passing tests**, including AppTest coverage for Analyze and Reveal, stale-result clearing after row/model/source/text changes, blank input, nonempty input with no recognized features, a missing pipeline and saved-score replay for all five methods. Integrity checks verify the frozen evidence independently. The command below can be used to verify a separate Windows installation.
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\verify_clean_install.ps1
@@ -155,7 +155,7 @@ Use the included frozen artifacts for normal dashboard operation. For a complete
 | `data/cleaned_dataset/` / `data_audit.csv` / `outputs/audit/` | Retained dataset and reviewed split provenance |
 | `artifacts/models/*.joblib` | Four fitted classifier+TF-IDF Pipelines |
 | `selection_manifest.json` / `validation_results.csv` | Selected candidates and Validation decision evidence |
-| `metrics.csv` / `predictions.csv` / `outputs/evaluation/` | Frozen Test results, PR curves, calibration, errors |
+| `metrics.csv` / `predictions.csv` / `outputs/evaluation/` | Frozen Test results, PR curves, calibration, errors. The PR export includes the split, meanings of labels 0 and 1, and the fitted pipeline SHA-256 for each model. |
 | `outputs/models/` / `outputs/experiments/` | Candidate grids, coefficients and supplementary experiments |
 | `verify_project_integrity.py` / `test_*.py` | Reproducibility and regression checks |
 | `verify_training_selection_boundary.py` | Separate temporary two-run full training and selection Test-independence verifier |

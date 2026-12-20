@@ -8,3 +8,4 @@ metrics.csv -text
 predictions.csv -text
 config.json -text
 requirements.lock.txt -text
+report.pdf binary

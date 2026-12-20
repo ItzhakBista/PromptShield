@@ -35,12 +35,33 @@ METRIC_COLUMNS = (
     "validation_false_positive_rate",
 )
 PR_COLUMNS = ("model", "precision", "recall", "threshold")
+PR_CONTEXT = {
+    "split": "test",
+    "positive_label": 1,
+    "positive_label_meaning": "attack-labelled",
+    "negative_label": 0,
+    "negative_label_meaning": "benign-labelled",
+}
 
 
 def _require_columns(frame: pd.DataFrame, columns: tuple[str, ...], name: str) -> None:
     missing = set(columns) - set(frame.columns)
     if missing:
         raise ValueError(f"{name} is missing columns: {', '.join(sorted(missing))}")
+
+
+def validate_pr_export_context(pr: pd.DataFrame, manifest: dict) -> None:
+    """Check portable PR metadata against the frozen model registry."""
+    _require_columns(pr, (*PR_CONTEXT, "pipeline_sha256"), "precision_recall_curves.csv")
+    for column, expected in PR_CONTEXT.items():
+        if not pr[column].eq(expected).all():
+            raise ValueError(f"Invalid PR export context: {column}")
+    versions = {
+        entry["model"]: entry["pipeline_sha256"]
+        for entry in manifest["models"] if entry["model"] in LEARNED_MODELS
+    }
+    if not pr["pipeline_sha256"].eq(pr["model"].map(versions)).all():
+        raise ValueError("PR export model versions do not match selection_manifest.json")
 
 
 def _exactly_five(frame: pd.DataFrame, name: str) -> None:

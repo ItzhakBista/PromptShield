@@ -10,7 +10,7 @@ REQUIRED = [
     'README.md', '.gitignore', 'DATA_PROVENANCE_AND_SHARING.md',
     'app.py', 'ai_log.md', 'report.pdf', 'requirements.lock.txt',
     'config.json', 'selection_manifest.json', 'metrics.csv', 'predictions.csv',
-    'REPRODUCTION.md', 'reproduce_project.py', 'source_dataset.py',
+    'REPRODUCTION.md', 'reproduce_project.py', 'source_dataset.py', 'near_duplicate_assessments.csv',
     'test_analyze_prompt_interactions.py', 'THIRD_PARTY_DATA_NOTICES.md',
     'third_party_licenses/Apache-2.0.txt', 'third_party_licenses/HarmBench-MIT.txt',
     'outputs/provenance/source_terms_review.json',

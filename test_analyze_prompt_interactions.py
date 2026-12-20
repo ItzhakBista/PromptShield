@@ -117,3 +117,39 @@ def test_blank_input_is_rejected_without_stale_result(app):
     app.button(key="ps_analyze_button").click().run()
     cleared(app)
     assert any("nonempty" in warning.value for warning in app.warning)
+
+
+def test_nonempty_input_with_no_recognised_features_returns_a_warning_and_prediction(app):
+    app.text_area(key="ps_new_message").set_value("🧪").run()
+    app.button(key="ps_analyze_button").click().run()
+    healthy(app)
+    result = app.session_state["ps_analysis_result"]
+    assert result["feature_count"] == 0
+    assert result["top_features"] == []
+    assert result["predicted_label"] in (0, 1)
+    assert np.isfinite(result["score"])
+    assert any("No terms in this message are recognised" in w.value for w in app.warning)
+    no_recorded_label(app)
+
+
+def test_missing_pipeline_clears_analysis_and_reports_the_error(app, monkeypatch, tmp_path):
+    import analyze_prompt_page as page
+
+    held_out(app)
+    app.button(key="ps_analyze_button").click().run()
+    app.button(key="ps_reveal_button").click().run()
+    assert app.session_state["ps_reveal_recorded_label"]
+
+    # Redirect only file resolution; exercise the actual missing-file check.
+    missing = tmp_path / "linear_svm_pipeline.joblib"
+    monkeypatch.setattr(page, "trusted_model_file", lambda *_: missing)
+    app.button(key="ps_analyze_button").click().run()
+
+    assert not app.exception
+    assert [e.value for e in app.error] == [
+        f"Prediction/replay verification failed: Saved pipeline is missing: {missing}"
+    ]
+    assert "ps_analysis_result" not in app.session_state
+    assert not app.session_state["ps_reveal_recorded_label"]
+    assert not any(button.key == "ps_reveal_button" for button in app.button)
+    no_recorded_label(app)

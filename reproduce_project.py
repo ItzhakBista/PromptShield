@@ -20,6 +20,8 @@ from pathlib import Path
 from time import perf_counter
 
 ROOT = Path(__file__).resolve().parent
+REVIEW_INPUT = "near_duplicate_assessments.csv"
+PR_EXPORT = "outputs/evaluation/precision_recall_curves.csv"
 STAGES = [
     ("download_pinned_source", ["source_dataset.py"]),
     ("raw_duplicate_audit", ["data_audit.py"]),
@@ -52,7 +54,7 @@ def digest(path: Path) -> str:
 
 
 def protected_snapshot(root: Path) -> dict:
-    paths = [root / name for name in ("report.pdf", "config.json", "selection_manifest.json",
+    paths = [root / name for name in (REVIEW_INPUT, "report.pdf", "config.json", "selection_manifest.json",
                                      "metrics.csv", "predictions.csv", "validation_results.csv", "data_audit.csv")]
     for directory in ("data/cleaned_dataset", "artifacts", "outputs"):
         paths.extend(p for p in (root / directory).rglob("*") if p.is_file()
@@ -68,6 +70,7 @@ def compare_scientific_results(reference: Path, rebuilt: Path) -> dict:
     from datasets import load_from_disk
     from pandas.testing import assert_frame_equal
     from sklearn.metrics import average_precision_score, precision_recall_curve
+    from compare_models_core import validate_pr_export_context
     from portable_paths import trusted_model_file
 
     source = load_from_disk(str(reference / "data/cleaned_dataset"))
@@ -84,18 +87,27 @@ def compare_scientific_results(reference: Path, rebuilt: Path) -> dict:
                if "reproducibility" not in p.parts]
     compared = []
     numerical_variation = {}
+    old = json.loads((reference / "selection_manifest.json").read_text("utf-8"))
+    new = json.loads((rebuilt / "selection_manifest.json").read_text("utf-8"))
     for relative in tables:
         left = pd.read_csv(reference / relative, float_precision="round_trip")
         right = pd.read_csv(rebuilt / relative, float_precision="round_trip")
         left = left.drop(columns=list(TIMING_COLUMNS), errors="ignore")
         right = right.drop(columns=list(TIMING_COLUMNS), errors="ignore")
         scope = "all_non_timing_fields"
+        if relative == PR_EXPORT:
+            # Each export names its actual fitted bytes. A new fit can create a
+            # different binary while producing the same class predictions.
+            validate_pr_export_context(left, old)
+            validate_pr_export_context(right, new)
+            left = left.drop(columns="pipeline_sha256")
+            right = right.drop(columns="pipeline_sha256")
         # Refitting a primal LinearSVC at tol=1e-4 on a different platform can
         # stop at a different iteration. Do NOT claim identical fresh-fit
         # margins/AP/PR, or loosen the saved-pipeline replay tolerance to hide it.
         # Classification, confusion counts, selected settings and all other
         # methods' numerical results still have to agree.
-        if relative in {"metrics.csv", "predictions.csv", "outputs/evaluation/precision_recall_curves.csv"}:
+        if relative in {"metrics.csv", "predictions.csv", PR_EXPORT}:
             a, b = left[left.model == "linear_svm"], right[right.model == "linear_svm"]
             if relative == "metrics.csv":
                 numerical_variation["SVM_test_AP"] = {"original": float(a.average_precision.iloc[0]),
@@ -107,13 +119,15 @@ def compare_scientific_results(reference: Path, rebuilt: Path) -> dict:
             else:
                 numerical_variation["SVM_PR_point_counts"] = {"original": len(a), "rebuilt": len(b)}
                 svm_excluded = list(left.columns)
-            if relative != "outputs/evaluation/precision_recall_curves.csv":
+            if relative != PR_EXPORT:
                 assert_frame_equal(a.drop(columns=svm_excluded).reset_index(drop=True),
                                    b.drop(columns=svm_excluded).reset_index(drop=True),
                                    check_dtype=False, check_exact=False, rtol=1e-7, atol=1e-8, obj=relative + ":SVM")
             left = left[left.model != "linear_svm"].reset_index(drop=True)
             right = right[right.model != "linear_svm"].reset_index(drop=True)
             scope = "all_non_timing_fields; SVM numerical variation reported separately"
+            if relative == PR_EXPORT:
+                scope += "; each model version verified against its own fit"
         elif relative == "outputs/models/linear_svm_validation_predictions.csv":
             numerical_variation["SVM_validation_max_absolute_margin_difference"] = float(np.max(np.abs(left.margin.to_numpy() - right.margin.to_numpy())))
             left, right = left.drop(columns="margin"), right.drop(columns="margin")
@@ -126,8 +140,6 @@ def compare_scientific_results(reference: Path, rebuilt: Path) -> dict:
                            obj=relative)
         compared.append({"file": relative, "rows": len(pd.read_csv(rebuilt / relative)), "status": "PASS", "comparison_scope": scope})
 
-    old = json.loads((reference / "selection_manifest.json").read_text("utf-8"))
-    new = json.loads((rebuilt / "selection_manifest.json").read_text("utf-8"))
     for key in ("default_model", "chosen_using", "test_was_not_used_for_selection", "fixed_model_order"):
         if old[key] != new[key]:
             raise AssertionError(f"Selection differs: {key}")
@@ -155,7 +167,7 @@ def compare_scientific_results(reference: Path, rebuilt: Path) -> dict:
                 actual_ap = float(measures.loc[measures.model == "linear_svm", "average_precision"].iloc[0])
                 np.testing.assert_allclose(actual_ap, average_precision_score(labels, scores), atol=1e-12, rtol=0)
                 precision, recall, thresholds = precision_recall_curve(labels, scores)
-                curves = pd.read_csv(directory / "outputs/evaluation/precision_recall_curves.csv", float_precision="round_trip")
+                curves = pd.read_csv(directory / PR_EXPORT, float_precision="round_trip")
                 curve = curves[curves.model == "linear_svm"]
                 np.testing.assert_allclose(curve.precision, precision, atol=1e-12, rtol=0)
                 np.testing.assert_allclose(curve.recall, recall, atol=1e-12, rtol=0)
@@ -184,7 +196,7 @@ def reproduce(output: Path) -> dict:
     before = protected_snapshot(ROOT)
     inputs = {}
     for source in sorted(ROOT.glob("*.py")) + [ROOT / "requirements.lock.txt", ROOT / "report.pdf",
-                                              ROOT / ".streamlit/config.toml"]:
+                                              ROOT / ".streamlit/config.toml", ROOT / REVIEW_INPUT]:
         relative = source.relative_to(ROOT)
         target = output / relative
         target.parent.mkdir(parents=True, exist_ok=True)
@@ -193,7 +205,7 @@ def reproduce(output: Path) -> dict:
     receipt = {"status": "FAIL", "started_utc": datetime.now(timezone.utc).isoformat(),
                "python": platform.python_version(), "platform": platform.platform(),
                "input_code_report_and_lock_sha256": inputs,
-               "copied_scientific_artifacts": [], "stages": [],
+               "copied_scientific_artifacts": [], "manual_review_input": REVIEW_INPUT, "stages": [],
                "original_experiment_chronology": "See report.pdf and ai_log.md; this is a later independent reconstruction.",
                "rebuild_order": "All reconstructed validation experiments precede the one Test evaluation in this fresh workspace."}
     receipt_path = output / "reproduction_report.json"

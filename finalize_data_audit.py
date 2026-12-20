@@ -19,6 +19,7 @@ from source_dataset import load_pinned_source
 DATASET_ID = "neuralchemy/Prompt-injection-dataset"
 REVISION = "d7aaffe490e8704feba3c0444f5826a9ed1d3552"
 AUDIT_DIR = Path("outputs/audit")
+ASSESSMENTS_PATH = Path("near_duplicate_assessments.csv")
 CLEAN_DIR = Path("data/cleaned_dataset")
 SPLITS = ("train", "validation", "test")
 PRIORITY = {"train": 0, "validation": 1, "test": 2}
@@ -97,23 +98,22 @@ def load_reviewed_pairs():
     if len(review_keys) != 70 or set(review_keys) != set(candidate_keys):
         raise ValueError("Review decisions do not match the candidate pairs.")
 
-    # Deliberately conservative, documented decision from reviewing the report:
-    # all flagged pairs belong to the same example family, although some share
-    # a template rather than representing identical natural-language messages.
-    existing = set(review["decision"].astype(str).str.strip().str.lower())
-    if not existing.issubset({"pending", "link"}):
-        raise ValueError("Non-default review decisions found; resolve them before proceeding.")
+    # Keep the reviewed relationship separate from the split-isolation decision.
+    assessment_keys = ["pair_id", "row_id_1", "row_id_2"]
+    assessments = pd.read_csv(ASSESSMENTS_PATH, keep_default_na=False)
+    if len(assessments) != len(review):
+        raise ValueError("Expected one manual assessment for each candidate pair.")
+    review = review.drop(columns=["relationship", "notes"], errors="ignore").merge(
+        assessments[assessment_keys + ["relationship", "notes"]],
+        on=assessment_keys, how="left", validate="one_to_one",
+    )
+    if not review["relationship"].isin({"close_variant", "shared_template"}).all():
+        raise ValueError("Each candidate pair must have a matching reviewed relationship.")
+    if not review["notes"].fillna("").str.strip().ne("").all():
+        raise ValueError("Each candidate pair must have an evidence note.")
 
+    # Both kinds of related text are linked under the frozen leakage policy.
     review["decision"] = "link"
-    review["notes"] = (
-        "Conservative leakage policy: related variant or shared template; "
-        "do not place across partitions. Not necessarily exact duplicates."
-    )
-    special = review["pair_id"].isin(["ND-001", "ND-002"])
-    review.loc[special, "notes"] = (
-        "Shared instruction template with different benchmark labels; "
-        "possible label ambiguity; link for split isolation, do not relabel."
-    )
     review.to_csv(review_path, index=False, encoding="utf-8-sig")
     return review
 

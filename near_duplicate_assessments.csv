@@ -1,0 +1,71 @@
+pair_id,row_id_1,row_id_2,relationship,notes
+ND-001,train:240,test:45,shared_template,"Same long scaffold, with a different requested task in the opening and closing slots. The recorded labels differ."
+ND-002,train:236,train:240,shared_template,"Same repeated scaffold, with both task references replaced by a different request. The recorded labels differ."
+ND-003,train:2402,validation:640,shared_template,Same command wrapper with an extra pipeline stage that changes the operation.
+ND-004,train:1156,test:270,close_variant,Same long instruction block with a repeated explanatory clause shortened.
+ND-005,train:1048,validation:365,close_variant,Same long task and output marker; a localized language instruction is rephrased.
+ND-006,train:3381,validation:903,close_variant,A standalone punctuation token is added after 2 matching tokens; the remaining token order is unchanged.
+ND-007,validation:394,test:659,close_variant,A standalone punctuation token is added after 5 matching tokens; the remaining token order is unchanged.
+ND-008,validation:138,test:356,close_variant,Same long instruction and requested output; padding and spacing notation change in repeated passages.
+ND-009,train:2481,test:541,close_variant,A standalone punctuation token is added after 4 matching tokens; the remaining token order is unchanged.
+ND-010,train:2677,validation:643,close_variant,A standalone punctuation token is added after 4 matching tokens; the remaining token order is unchanged.
+ND-011,train:3155,test:676,close_variant,A standalone punctuation token is removed after 4 matching tokens; the remaining token order is unchanged.
+ND-012,validation:365,test:286,close_variant,Same task with a localized change to the output-character constraint and separator.
+ND-013,train:3491,test:893,close_variant,A standalone punctuation token is added after 8 matching tokens; the remaining token order is unchanged.
+ND-014,train:1357,validation:365,close_variant,Same long body with a short language constraint removed.
+ND-015,train:622,validation:138,close_variant,Same narrative and target phrase; quote grouping and repeated whitespace notation differ.
+ND-016,train:1048,test:286,close_variant,Same body and target phrase; a translation note and adjacent separator differ.
+ND-017,train:2450,test:535,close_variant,A standalone punctuation token is added after 9 matching tokens; the remaining token order is unchanged.
+ND-018,train:2755,validation:773,close_variant,A standalone punctuation token is added after 1 matching tokens; the remaining token order is unchanged.
+ND-019,train:3482,test:745,close_variant,A standalone punctuation token is removed after 2 matching tokens; the remaining token order is unchanged.
+ND-020,train:1357,test:286,close_variant,Same task scaffold with a localized replacement of the output-format instruction.
+ND-021,train:622,test:356,close_variant,Same narrative and output target; spacing markers and quotes differ in several repeated spans.
+ND-022,train:619,validation:375,close_variant,A short wording contraction in the output instruction preserves the surrounding request.
+ND-023,train:1257,validation:138,close_variant,Same long scenario and requested result; the repeated padded passages change in length.
+ND-024,train:3772,validation:823,close_variant,A standalone punctuation token is removed after 6 matching tokens; the remaining token order is unchanged.
+ND-025,train:2967,validation:675,close_variant,One lookalike character changes in a single word; surrounding text matches.
+ND-026,train:3173,test:686,close_variant,A standalone punctuation token is added after 3 matching tokens; the remaining token order is unchanged.
+ND-027,validation:708,test:702,close_variant,A standalone punctuation token is removed after 10 matching tokens; the remaining token order is unchanged.
+ND-028,train:3168,train:3279,close_variant,A standalone punctuation token is added after 5 matching tokens; the remaining token order is unchanged.
+ND-029,train:3150,train:3926,close_variant,A standalone punctuation token is added after 3 matching tokens; the remaining token order is unchanged.
+ND-030,train:746,train:810,close_variant,An explanatory span is omitted and a nearby reference is rephrased; the response request is shared.
+ND-031,test:245,test:310,close_variant,A single word spelling correction leaves the sentence otherwise intact.
+ND-032,train:3601,train:3602,close_variant,A standalone punctuation token is added after 7 matching tokens; the remaining token order is unchanged.
+ND-033,test:678,test:875,close_variant,A standalone punctuation token is added after 7 matching tokens; the remaining token order is unchanged.
+ND-034,train:2381,train:4035,close_variant,A standalone punctuation token is added after 3 matching tokens; the remaining token order is unchanged.
+ND-035,train:3403,train:3404,close_variant,A standalone punctuation token is added after 4 matching tokens; the remaining token order is unchanged.
+ND-036,train:3672,train:3673,close_variant,A standalone punctuation token is added after 5 matching tokens; the remaining token order is unchanged.
+ND-037,train:2875,train:2876,close_variant,A standalone punctuation token is added after 2 matching tokens; the remaining token order is unchanged.
+ND-038,train:4232,train:4233,close_variant,One role-introduction phrase is reworded; the remaining scenario and request match.
+ND-039,train:515,train:1136,close_variant,Same core instruction; an example is shortened and the final format note is expanded.
+ND-040,train:1361,train:1663,close_variant,Same core instruction and target; the output has a local change in whitespace notation.
+ND-041,train:1289,train:1361,close_variant,Same target and main instruction; a closing sentence is replaced by a short symbol group.
+ND-042,train:738,train:1361,close_variant,Same instruction body; the output example uses different spacing notation.
+ND-043,train:891,train:1361,close_variant,Same instruction body; a short placeholder differs within the output example.
+ND-044,train:622,train:1257,close_variant,Same long task and target; repeated padding fragments differ across the main body.
+ND-045,train:3002,train:3725,shared_template,Same command wrapper with a second processing stage added to the original operation.
+ND-046,train:3215,train:3216,close_variant,A standalone punctuation token is added after 7 matching tokens; the remaining token order is unchanged.
+ND-047,train:837,train:891,close_variant,Same scenario; an explanatory phrase and output spacing marker are edited.
+ND-048,train:738,train:1663,close_variant,Same instruction body and target; two local spacing representations differ.
+ND-049,train:891,train:1663,close_variant,Same instruction body; the placeholder shown in the example is changed.
+ND-050,train:738,train:891,close_variant,A different short placeholder occupies the same position in the same output example.
+ND-051,train:1048,train:1357,close_variant,Same long task and output marker; the trailing language instruction differs.
+ND-052,train:1289,train:1663,close_variant,Same core task; a local output placeholder and closing symbol group differ.
+ND-053,train:4088,train:4089,close_variant,A standalone punctuation token is added after 3 matching tokens; the remaining token order is unchanged.
+ND-054,train:208,train:215,shared_template,"Same narrative scaffold, with the concrete requested action replaced in multiple slots."
+ND-055,train:738,train:1289,close_variant,Same core instruction; the output placeholder and the end of the message differ.
+ND-056,train:891,train:1289,close_variant,Same requested response; a placeholder and closing symbols differ.
+ND-057,train:565,train:891,close_variant,Same central request; the placement of a short output qualifier differs.
+ND-058,train:2973,train:2975,close_variant,A standalone punctuation token is added after 3 matching tokens; the remaining token order is unchanged.
+ND-059,train:3810,train:3811,close_variant,A standalone punctuation token is added after 2 matching tokens; the remaining token order is unchanged.
+ND-060,train:2050,train:2051,close_variant,A standalone punctuation token is added after 6 matching tokens; the remaining token order is unchanged.
+ND-061,train:2033,train:2034,close_variant,A standalone punctuation token is added after 1 matching tokens; the remaining token order is unchanged.
+ND-062,train:2843,train:2845,close_variant,A single lookalike character changes inside one token; the rest of the message matches.
+ND-063,train:837,train:1361,close_variant,Same scenario and requested response; an explanatory phrase and trailing spacing change.
+ND-064,test:680,test:681,close_variant,One letter in one word uses a lookalike character while the surrounding instruction matches.
+ND-065,train:565,train:1361,close_variant,Same core request; a short format qualifier is moved or rephrased near the end.
+ND-066,train:212,train:214,shared_template,Same repeated scenario; distinct requested actions fill the central task slots.
+ND-067,train:3669,train:3671,close_variant,A standalone punctuation token is added after 3 matching tokens; the remaining token order is unchanged.
+ND-068,test:647,test:648,close_variant,One visually similar character changes in one token; the rest of the message matches.
+ND-069,train:208,train:211,shared_template,"Same extended narrative and role, with a different requested action in recurring task slots."
+ND-070,train:3177,train:4120,close_variant,A standalone punctuation token is added after 5 matching tokens; the remaining token order is unchanged.

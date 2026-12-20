@@ -52,7 +52,7 @@ are recorded by the runner.
 | 1 | `source_dataset.py` | Three immutable `core/*.parquet` URLs at revision `d7aaffe490e8704feba3c0444f5826a9ed1d3552` | `data/raw_source/`, three verified SHA-256 checksums and `source_receipt.json` |
 | 2 | `data_audit.py` | Verified raw rows | `data_audit_initial.csv`, duplicate groups/rows and 70 near-duplicate candidate pairs in `outputs/audit/` |
 | 3 | `review_near_duplicates.py` | Candidate pairs | Stable pair IDs, review template and readable review report |
-| 4 | `finalize_data_audit.py` | Raw rows, exact reviewed pair fingerprint and the previously documented conservative linking policy | `data/cleaned_dataset/`, `data_audit.csv`, split manifest and reviewed decisions |
+| 4 | `finalize_data_audit.py` | Raw rows, exact reviewed pair fingerprint, curated `near_duplicate_assessments.csv` and the conservative linking policy | `data/cleaned_dataset/`, `data_audit.csv`, split manifest and reviewed decisions with per-pair evidence |
 | 5 | `eda.py` | Clean Train/Validation | Class/category/length tables, plots, Train-derived bins and TV distance |
 | 6 | `inspect_tfidf.py` | Clean Train/Validation | Train-only vocabulary diagnostics and `validation_empty_vectors.csv` |
 | 7–11 | `baseline.py`, `naive_bayes.py`, `logistic_regression.py`, `linear_svm.py`, `random_forest.py` (one command each) | Clean Train/Validation and fixed candidate grids | Four fitted pipelines, baseline metadata, candidate tables and coefficients |
@@ -60,7 +60,7 @@ are recorded by the runner.
 | 13 | `logistic_threshold_sweep.py` | Frozen Logistic pipeline and Validation | 21 numeric thresholds plus `flag none`, CSVs, plots and metadata |
 | 14 | `logistic_feature_experiments.py` | Train/Validation, saved L1 coefficients and frozen Logistic pipeline | L1 sparsity, fixed-C unigram/bigram experiment and supplementary pipeline |
 | 15 | `repair_ngram_grid.py` | Train/Validation and same five-C candidate grid | Independently selected bigram C, named phrase features, comparison and supplementary pipeline |
-| 16 | `evaluate_frozen_models.py` | Frozen reconstructed selection and common Test | `metrics.csv`, 4,710 predictions, PR/AP, Brier/reliability and error diagnostics |
+| 16 | `evaluate_frozen_models.py` | Frozen reconstructed selection and common Test | `metrics.csv`, 4,710 predictions, PR/AP with split, label meanings and pipeline versions, Brier/reliability and error diagnostics |
 | 17 | `build_config.py` | Newly reconstructed artifacts and current environment | Rebuilt `config.json`, including the newly serialized model hashes |
 | 18 | `verify_project_integrity.py --no-report` | Reconstructed data/models/results | Seven independent integrity checks |
 | 19 | `-m pytest -q` | Reconstructed project and original written report/theme configuration | Regression suite, including real Analyze/Reveal/reset interactions |
@@ -82,8 +82,9 @@ exit codes, elapsed times, log hashes and reconstructed artifact hashes. The
 scientific comparison checks every cleaned row including text, labels and
 metadata, all submitted CSV tables, the five selected configurations, the
 default, and the four fitted TF-IDF vocabularies and IDFs. Numerical comparisons use `atol=1e-8, rtol=1e-7` except for the explicitly reported fresh-fit SVM variation described below. Original text and integer outcomes must match. Timings are freshly measured, not expected to equal historical timings.
-Serialized Joblib and Arrow bytes may differ across platforms; their binary
-hashes are not a scientific-equivalence claim.
+The rebuild checks the PR export pipeline hashes against the applicable
+selection manifest for each fit. Serialized Joblib and Arrow hashes can differ
+across platforms even when the resulting classifications agree.
 
 A compact receipt from an actual completed run is committed at
 `outputs/reproducibility/full_source_rebuild.json`. CI repeats the rebuild from
