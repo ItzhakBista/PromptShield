@@ -1,15 +1,19 @@
 r"""PromptShield clean-install smoke test for four-page sidebar-button navigation.
 
 Uses Streamlit AppTest to exercise the same navigation buttons as the current
-Dark Cybersecurity UI. Read-only: does not click prediction or export controls.
+Dark Cybersecurity UI and verify the CSV offered for the displayed error groups.
 
 Run from project root in clean venv:
     .\.venv\Scripts\python.exe smoke_dashboard.py
 """
 from __future__ import annotations
 
+from io import BytesIO
 from pathlib import Path
+from unittest.mock import patch
 
+import pandas as pd
+import streamlit as st
 from streamlit.testing.v1 import AppTest
 
 ROOT = Path(__file__).resolve().parent
@@ -54,6 +58,27 @@ def click_nav_button(at: AppTest, page: str) -> AppTest:
     return matches[0].click().run()
 
 
+def check_group_export(at: AppTest) -> None:
+    """Capture the actual CSV with source grouping and the size filter enabled."""
+    at.selectbox(key="ps_behaviour_group_by").set_value("source")
+    with patch.object(st, "download_button", wraps=st.download_button) as downloads:
+        at.checkbox(key="ps_behaviour_show_small").uncheck().run()
+    assert_no_app_errors(at, "Filtered error groups")
+
+    [payload] = [
+        call.kwargs["data"] for call in downloads.call_args_list
+        if call.kwargs.get("key") == "ps_behaviour_download_error_groups"
+    ]
+    exported = pd.read_csv(BytesIO(payload))
+    [displayed] = [item.value for item in at.dataframe if "small_group_n_under_20" in item.value.columns]
+    pd.testing.assert_frame_equal(exported[displayed.columns], displayed.reset_index(drop=True))
+    assert exported["group_by"].eq("source").all()
+    assert exported["min_group_size"].eq(20).all()
+    assert exported["n"].ge(20).all()
+    assert exported["split"].eq("test").all()
+    print("[PASS] Filtered error-group CSV matches the displayed table")
+
+
 def main() -> None:
     app_path = ROOT / "app.py"
     if not app_path.is_file():
@@ -74,6 +99,7 @@ def main() -> None:
         check_navigation_buttons(at)
         print(f"[PASS] Streamlit page: {page}")
 
+    check_group_export(at)
     print("=== STREAMLIT FOUR-PAGE SMOKE TEST: PASS ===")
     print("No classifier was trained, and no Test benchmark was rerun.")
 

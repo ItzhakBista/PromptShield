@@ -25,6 +25,8 @@ PromptShield predicts the **recorded benchmark annotation** from message text (`
 
 The dashboard loads **saved frozen pipelines and reports**. It does not call `.fit()` or run model selection.
 
+The error-group CSV follows the on-screen grouping and minimum group size. It includes `group_by` and `min_group_size`, with 0 representing all group sizes. The error-group and confusion-matrix exports include `split`, `model` and `pipeline_sha256` for fitted models. The confusion matrix also includes the saved `configuration`.
+
 ## 2. Dataset and provenance
 
 - **Dataset:** [NeurAlchemy / Prompt-injection-dataset](https://huggingface.co/datasets/neuralchemy/Prompt-injection-dataset)

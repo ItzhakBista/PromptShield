@@ -12,7 +12,7 @@ import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
-from compare_models_core import MODEL_TITLES
+from compare_models_core import MODEL_TITLES, frozen_test_export_context
 from inspect_behaviour_core import load_behaviour_artifacts
 
 
@@ -22,9 +22,9 @@ def _pct(value: object) -> str:
     return f"{float(value) * 100:.2f}%"
 
 
-def _download_csv(frame: pd.DataFrame, name: str, key: str) -> None:
+def _download_csv(frame: pd.DataFrame, name: str, key: str, *, label: str | None = None) -> None:
     st.download_button(
-        f"Download {name}",
+        label or f"Download {name}",
         data=frame.to_csv(index=False).encode("utf-8-sig"),
         file_name=name,
         mime="text/csv",
@@ -406,10 +406,11 @@ def render_errors(data: dict) -> None:
         "Show groups with fewer than 20 messages", value=True,
         key="ps_behaviour_show_small",
     )
-    groups = data["groups"].loc[data["groups"]["group_by"] == dimension].copy()
-    groups = groups.sort_values(["n", "group_value"], ascending=[False, True])
-    if not include_small:
-        groups = groups.loc[groups["n"] >= 20]
+    min_group_size = 0 if include_small else 20
+    all_groups = data["groups"]
+    groups = all_groups.loc[
+        (all_groups["group_by"] == dimension) & (all_groups["n"] >= min_group_size)
+    ].sort_values(["n", "group_value"], ascending=[False, True])
     if groups.empty:
         st.info("No groups meet the selected minimum count.")
     else:
@@ -428,12 +429,19 @@ def render_errors(data: dict) -> None:
             xaxis_tickangle=-35, height=390, margin=dict(l=10, r=10, t=15, b=65),
         )
         st.plotly_chart(chart, width="stretch")
+        _download_csv(
+            groups.assign(
+                **frozen_test_export_context(data["manifest"], default),
+                min_group_size=min_group_size,
+            ),
+            "default_error_groups.csv", "ps_behaviour_download_error_groups",
+            label="Download displayed error groups",
+        )
     st.caption(
         "FPR is N/A for groups with no benign-labelled cases; missed-positive rate "
         "is N/A if a group contains no attack-labelled cases. Small groups are marked "
         "because their rates are less stable."
     )
-    _download_csv(data["groups"], "default_error_groups.csv", "ps_behaviour_download_error_groups")
     _download_csv(errors, "default_top_test_errors.csv", "ps_behaviour_download_top_errors")
 
 

@@ -15,7 +15,7 @@ import streamlit as st
 
 from compare_models_core import (
     MODEL_ORDER, MODEL_TITLES, LEARNED_MODELS,
-    confusion_table, load_compare_artifacts,
+    confusion_table, frozen_test_export_context, load_compare_artifacts,
 )
 
 
@@ -203,20 +203,23 @@ def render_compare_models(root: Path) -> None:
         key="ps_compare_confusion_model",
     )
     selected = test.loc[test["model"] == chosen].iloc[0]
+    matrix = confusion_table(selected)
     left, right = st.columns([3, 2])
     with left:
         render_confusion_matrix(selected, chosen)
     with right:
         st.write("**Recorded Test outcomes**")
-        st.dataframe(confusion_table(selected), hide_index=True, width="stretch")
+        st.dataframe(matrix, hide_index=True, width="stretch")
         st.metric("False alerts (FP)", int(selected["fp"]))
         st.metric("Missed attack labels (FN)", int(selected["fn"]))
         st.write("**Recall:**", percent_or_na(selected["recall"]))
         st.write("**False-positive rate:**", percent_or_na(selected["false_positive_rate"]))
-        matrix_csv = confusion_table(selected).to_csv(index=False).encode("utf-8-sig")
+        matrix_export = matrix.assign(
+            **frozen_test_export_context(manifest, chosen), configuration=selected["configuration"],
+        )
         st.download_button(
             "Download selected confusion matrix",
-            data=matrix_csv,
+            data=matrix_export.to_csv(index=False).encode("utf-8-sig"),
             file_name=f"confusion_matrix_{chosen}.csv",
             mime="text/csv", key="ps_compare_download_matrix",
         )

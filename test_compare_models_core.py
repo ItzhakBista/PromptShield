@@ -6,6 +6,7 @@ Uses synthetic statistics only; does not touch the user's frozen Test split.
 from __future__ import annotations
 
 from pathlib import Path
+import hashlib
 import json
 
 import pandas as pd
@@ -69,6 +70,11 @@ def _write_fixture(root: Path):
         "chosen_using": "validation_only", "test_was_not_used_for_selection": True,
         "fixed_model_order": list(MODEL_ORDER), "default_model": "linear_svm",
         "default_configuration": "C=10.0",
+        "models": [
+            {"model": model, "pipeline_sha256": hashlib.sha256(model.encode()).hexdigest()
+             if model in LEARNED_MODELS else None}
+            for model in MODEL_ORDER
+        ],
     }
     (root / "selection_manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
     pd.DataFrame(validation).to_csv(root / "validation_results.csv", index=False)

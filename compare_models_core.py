@@ -205,3 +205,9 @@ def confusion_table(row: pd.Series) -> pd.DataFrame:
         "Predicted Benign (0)": [int(row["tn"]), int(row["fn"])],
         "Predicted Attack (1)": [int(row["fp"]), int(row["tp"])],
     })
+
+
+def frozen_test_export_context(manifest: dict, model: str) -> dict[str, str | None]:
+    """Identify the split and fitted pipeline for a stand-alone CSV."""
+    entry = next((item for item in manifest.get("models", []) if item["model"] == model), {})
+    return {"split": PR_CONTEXT["split"], "model": model, "pipeline_sha256": entry.get("pipeline_sha256")}
